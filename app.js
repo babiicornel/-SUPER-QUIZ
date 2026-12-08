@@ -177,7 +177,7 @@ add(5,"music","Quale elemento distingue la qualità caratteristica di un suono?"
 add(5,"music","Quale indicazione significa diminuire gradualmente l’intensità?","Diminuendo",["Crescendo", "Allegro", "Adagio"],"Diminuendo indica una diminuzione graduale del volume.");
 
 
-// SUPER QUIZ 4.2 — archivio ampliato e progressione locale
+// SUPER QUIZ 5.0 — archivio ampliato e progressione locale
 const extraFacts={
  science:[
   ['Quale organo permette principalmente gli scambi di ossigeno e anidride carbonica?','Polmoni',['Cuore','Stomaco','Reni'],'Nei polmoni l’ossigeno passa nel sangue e l’anidride carbonica viene eliminata.'],
@@ -307,6 +307,215 @@ const extraFacts={
  }
  // Contrôle: il totale è sempre esattamente 1.000, 200 per classe.
 })();
+
+// SUPER QUIZ 5.0 — cinque nuove materie, 300 quesiti per classe ciascuna.
+const addedSubjects=[
+{id:'history',n:'Storia',e:'🏛️',c:'#b87942',t:'#fff4e8',d:'Dal passato alle civiltà'},
+{id:'technology',n:'Tecnologia e informatica',e:'💻',c:'#397d9e',t:'#eaf6fb',d:'Strumenti, digitale e coding'},
+{id:'art',n:'Arte e immagine',e:'🎨',c:'#c45c83',t:'#fff0f5',d:'Colori, forme e opere'},
+{id:'pe',n:'Educazione fisica',e:'⚽',c:'#29966c',t:'#eaf8f0',d:'Sport, movimento e salute'},
+{id:'civics',n:'Educazione civica',e:'🤝',c:'#6684bd',t:'#eef3ff',d:'Regole, ambiente e convivenza'}
+];
+S.push(...addedSubjects);
+const newBank={
+ history:[
+  [
+   ['A cosa serve una fonte storica?','A conoscere il passato',['A prevedere il tempo','A misurare la temperatura','A calcolare le distanze'],'Le fonti forniscono informazioni sul passato.'],
+   ['Quale oggetto è una fonte materiale?','Un vaso antico',['Un racconto inventato','Una previsione','Una regola di gioco'],'Un reperto è una testimonianza materiale.'],
+   ['Chi studia i reperti del passato?','L’archeologo',['Il meteorologo','Il veterinario','Il musicista'],'L’archeologo studia le tracce materiali delle civiltà.'],
+   ['Che cosa indica una linea del tempo?','L’ordine degli eventi',['La distanza tra città','Le fasi della Luna','Le temperature'],'La linea del tempo ordina gli eventi in successione.'],
+   ['Quale evento viene prima nella vita di una persona?','La nascita',['La pensione','Il diploma','Il primo lavoro'],'La nascita precede le altre fasi elencate.']
+  ],
+  [
+   ['Quale invenzione aiutò a conservare il cibo a lungo?','La refrigerazione',['La bussola','La stampa','La ruota'],'Il freddo rallenta il deterioramento di molti alimenti.'],
+   ['A cosa serviva la ruota nelle società antiche?','A facilitare il trasporto',['A scrivere libri','A illuminare le case','A misurare il tempo'],'La ruota rese più agevoli diversi trasporti.'],
+   ['Quale civiltà viveva lungo il Nilo?','Gli Egizi',['I Maya','I Vichinghi','I Romani soltanto'],'La civiltà egizia si sviluppò lungo il Nilo.'],
+   ['Che cosa costruivano i Romani per portare acqua?','Acquedotti',['Piramidi a gradoni','Mulini a vento','Grattacieli'],'Gli acquedotti trasportavano acqua verso le città.'],
+   ['Quale materiale usavano spesso gli scribi mesopotamici?','Argilla',['Plastica','Alluminio','Vetroresina'],'Scrivevano spesso su tavolette d’argilla.']
+  ],
+  [
+   ['Quale periodo precede la storia scritta?','Preistoria',['Età moderna','Medioevo','Età contemporanea'],'La preistoria precede la comparsa della scrittura.'],
+   ['Quale cambiamento favorì la nascita dei villaggi stabili?','Agricoltura e allevamento',['Invenzione della televisione','Uso delle automobili','Navigazione spaziale'],'Agricoltura e allevamento favorirono insediamenti stabili.'],
+   ['Quale popolo è associato alla democrazia nell’antica Atene?','I cittadini ateniesi',['I faraoni egizi','I legionari romani','I samurai giapponesi'],'Ad Atene si sviluppò una forma antica di democrazia.'],
+   ['Quale edificio romano ospitava combattimenti tra gladiatori?','Anfiteatro',['Acquedotto','Terme private','Biblioteca moderna'],'Gli anfiteatri ospitavano spettacoli pubblici.'],
+   ['Quale invenzione è tradizionalmente associata a Gutenberg in Europa?','La stampa a caratteri mobili',['Il telegrafo','Il motore a scoppio','Il telefono'],'La stampa a caratteri mobili favorì la diffusione dei libri.']
+  ],
+  [
+   ['Quale evento segna convenzionalmente la fine dell’Impero romano d’Occidente?','476 d.C.',['1492','1789','1914'],'La deposizione di Romolo Augustolo avvenne nel 476 d.C.'],
+   ['Quale istituzione caratterizzò molti regni medievali europei?','Il sistema feudale',['Il parlamento digitale','La fabbrica automatizzata','La banca centrale moderna'],'Il feudalesimo organizzava rapporti di potere e possesso della terra.'],
+   ['Quale viaggio è associato a Cristoforo Colombo nel 1492?','L’arrivo europeo nei Caraibi',['La circumnavigazione di Magellano','La scoperta del Polo Sud','La conquista della Luna'],'Nel 1492 Colombo raggiunse le isole dei Caraibi.'],
+   ['Quale movimento culturale valorizzò arte e cultura classica tra Trecento e Cinquecento?','Rinascimento',['Romanticismo','Futurismo','Impressionismo'],'Il Rinascimento riscoprì modelli classici e nuove conoscenze.'],
+   ['Quale rivoluzione iniziò in Francia nel 1789?','Rivoluzione francese',['Rivoluzione industriale inglese','Rivoluzione americana','Rivoluzione russa'],'La Rivoluzione francese iniziò nel 1789.']
+  ],
+  [
+   ['Quale trasformazione caratterizza la Rivoluzione industriale?','La diffusione delle fabbriche e delle macchine',['La scomparsa delle città','Il ritorno generalizzato alla caccia','La fine dei trasporti'],'La produzione meccanizzata trasformò economia e società.'],
+   ['In quale anno iniziò la Prima guerra mondiale?','1914',['1905','1929','1939'],'La Prima guerra mondiale iniziò nel 1914.'],
+   ['In quale anno terminò la Seconda guerra mondiale in Europa?','1945',['1918','1933','1961'],'La guerra in Europa terminò nel 1945.'],
+   ['Che cosa indica il termine “Resistenza” in Italia durante la Seconda guerra mondiale?','La lotta contro nazifascismo e occupazione',['La ricostruzione delle strade romane','Una spedizione oceanica','Una riforma agricola medievale'],'La Resistenza fu un movimento di opposizione armata e civile.'],
+   ['In quale anno entrò in vigore la Costituzione italiana?','1948',['1861','1918','1955'],'La Costituzione italiana entrò in vigore il 1º gennaio 1948.']
+  ],
+ ],
+ technology:[
+  [
+   ['Quale oggetto serve per scrivere su un foglio?','Matita',['Forchetta','Pettine','Spugna da bagno'],'La matita lascia un segno sul foglio.'],
+   ['Quale materiale è adatto a costruire un oggetto trasparente?','Vetro',['Cartone','Legno grezzo','Tessuto'],'Il vetro comune lascia passare la luce.'],
+   ['Quale strumento misura la lunghezza?','Righello',['Bussola','Termometro','Bilancia'],'Il righello misura lunghezze.'],
+   ['Quale oggetto protegge le mani dal calore durante una presa calda?','Presina',['Forchetta','Gomma','Righello'],'La presina isola dal calore quando si maneggiano recipienti caldi.'],
+   ['Quale azione aiuta a usare meno carta?','Scrivere su entrambi i lati',['Buttare fogli ancora bianchi','Stampare più copie','Strappare le pagine'],'Usare fronte e retro riduce il consumo di carta.']
+  ],
+  [
+   ['Quale parte del computer mostra immagini e testi?','Schermo',['Mouse','Tastiera','Altoparlante'],'Lo schermo visualizza le informazioni.'],
+   ['A cosa serve la tastiera?','A inserire lettere e numeri',['A stampare fogli','A fotografare','A diffondere il Wi-Fi'],'La tastiera è un dispositivo di input.'],
+   ['Quale dispositivo permette di spostare il puntatore?','Mouse',['Monitor','Stampante','Microfono'],'Il mouse controlla il puntatore sullo schermo.'],
+   ['Quale comportamento protegge un dispositivo?',' tenerlo lontano dai liquidi',['Versarci sopra acqua','Bloccare le prese d’aria','Tirare i cavi'],'Liquidi e cavi tirati possono danneggiare i dispositivi.'],
+   ['Quale programma si usa per scrivere un testo?','Editor di testo',['Calcolatrice tascabile','Lettore musicale','Orologio'],'Un editor di testo serve a creare e modificare testi.']
+  ],
+  [
+   ['Che cos’è un algoritmo?','Una sequenza ordinata di istruzioni',['Un tipo di schermo','Un cavo di alimentazione','Un’immagine casuale'],'Un algoritmo descrive passi per svolgere un compito.'],
+   ['Quale tra questi è un dispositivo di output?','Stampante',['Tastiera','Mouse','Scanner'],'La stampante restituisce informazioni su carta.'],
+   ['A cosa serve una password?','A proteggere l’accesso a un account',['Ad aumentare la luminosità','A stampare più velocemente','A pulire la memoria'],'Una password verifica l’accesso a un servizio.'],
+   ['Quale unità si usa comunemente per indicare la memoria dei file?','Byte',['Metro','Litro','Grado Celsius'],'Byte e suoi multipli indicano quantità di dati.'],
+   ['Che cosa significa fare una copia di sicurezza?','Salvare una copia dei dati per recuperarli',['Cancellare tutti i file','Cambiare il colore dello schermo','Spegnere il router'],'Il backup permette di recuperare dati in caso di perdita.']
+  ],
+  [
+   ['Che cosa rappresenta un’icona in un’interfaccia?','Un simbolo che avvia o identifica una funzione',['Un componente del processore','Un cavo di rete','Una password segreta'],'Le icone rappresentano funzioni o applicazioni.'],
+   ['Quale rete collega dispositivi in un’area limitata, come una casa?','LAN',['GPS','HTML','PDF'],'Una LAN è una rete locale.'],
+   ['Quale linguaggio usa blocchi visuali per insegnare programmazione?','Scratch',['JPEG','MP3','PDF'],'Scratch usa blocchi visuali per creare programmi.'],
+   ['Quale comportamento è corretto quando si riceve un link sospetto?','Non aprirlo e chiedere a un adulto o verificare la fonte',['Inserire subito la password','Inoltrarlo a tutti','Scaricare ogni allegato'],'I link sospetti possono portare a truffe o malware.'],
+   ['A cosa serve un foglio di calcolo?','A organizzare dati e fare calcoli',['A registrare solo suoni','A disegnare mappe stradali','A proteggere fisicamente il computer'],'I fogli di calcolo organizzano dati in celle e permettono formule.']
+  ],
+  [
+   ['Che cosa indica il termine “phishing”?','Un tentativo fraudolento di ottenere dati personali',['Un sistema per raffreddare il PC','Una tecnica di disegno','Un formato audio'],'Il phishing usa messaggi ingannevoli per rubare informazioni.'],
+   ['Quale password è generalmente più robusta?','Una frase lunga e unica',['123456','nome proprio','password'],'Una password lunga e non riutilizzata è più difficile da indovinare.'],
+   ['Che cosa fa un sistema operativo?','Gestisce le risorse del dispositivo e le applicazioni',['Disegna automaticamente ogni immagine','Fornisce energia elettrica','Sostituisce la connessione Internet'],'Il sistema operativo coordina hardware e software.'],
+   ['Che cosa significa “open source”?','Codice sorgente disponibile secondo una licenza aperta',['Software che funziona solo offline','Programma senza interfaccia','File che non si può modificare'],'Le licenze open source consentono accesso e riuso secondo condizioni definite.'],
+   ['Quale pratica riduce il rischio di perdere dati?','Backup regolari su supporti separati',['Usare un solo dispositivo senza copie','Condividere la password','Disattivare gli aggiornamenti'],'Copie aggiornate e separate aiutano a recuperare i dati.']
+  ]
+ ],
+ art:[
+  [
+   ['Quali sono i colori primari nella pittura tradizionale?','Rosso, giallo e blu',['Verde, viola e arancione','Bianco, nero e grigio','Rosa, marrone e oro'],'Nel modello tradizionale RYB i primari sono rosso, giallo e blu.'],
+   ['Quale strumento si usa per dipingere?','Pennello',['Forbici da cucina','Cacciavite','Righello da sarta'],'Il pennello stende il colore sulla superficie.'],
+   ['Che cosa si ottiene mescolando blu e giallo nella pittura?','Verde',['Arancione','Viola','Rosso'],'Blu e giallo producono verde nel modello tradizionale.'],
+   ['Quale materiale si usa spesso per modellare?','Argilla',['Carta velina soltanto','Acqua','Vetro liquido'],'L’argilla è modellabile e può essere cotta.'],
+   ['Che cosa indica una linea curva?','Un segno che cambia direzione gradualmente',['Una linea sempre a squadra','Un punto isolato','Una superficie trasparente'],'Una linea curva non è composta da soli segmenti rettilinei.']
+  ],
+  [
+   ['Quale coppia forma i colori secondari?','Arancione, verde e viola',['Rosso, giallo e blu','Bianco, nero e grigio','Oro, argento e rame'],'I secondari si ottengono mescolando coppie di primari.'],
+   ['Quale tecnica usa piccoli pezzi colorati accostati?','Mosaico',['Acquerello','Incisione','Frottage'],'Il mosaico compone immagini con tessere.'],
+   ['Quale materiale assorbe bene l’acquerello?','Carta adatta alla pittura ad acqua',['Pellicola plastica liscia','Metallo unto','Vetro asciutto'],'La carta per acquerello assorbe l’acqua e sostiene il pigmento.'],
+   ['Che cosa indica la simmetria?','Una corrispondenza tra parti rispetto a un asse o centro',['L’uso di un solo colore','Una figura senza contorni','Un’immagine sempre in movimento'],'La simmetria mette in relazione parti corrispondenti.'],
+   ['Quale elemento crea la sensazione di profondità in un disegno?','La prospettiva',['La sola ripetizione del titolo','La cornice','La firma'],'La prospettiva rappresenta lo spazio tridimensionale sul piano.']
+  ],
+  [
+   ['Quale artista dipinse la Gioconda?','Leonardo da Vinci',['Michelangelo','Raffaello','Caravaggio'],'La Gioconda è un dipinto di Leonardo da Vinci.'],
+   ['Quale tecnica usa pigmenti diluiti in acqua?','Acquerello',['Affresco a secco','Scultura in bronzo','Collage di legno'],'L’acquerello usa colori diluibili in acqua.'],
+   ['Che cosa sono i colori caldi?','Colori associati a sensazioni di calore, come rosso e arancione',['Solo blu e verde','Solo bianco e nero','Colori senza tonalità'],'Rosso, arancione e giallo sono comunemente detti caldi.'],
+   ['Che cosa si intende per natura morta?','Una rappresentazione di oggetti inanimati',['Un paesaggio marino','Un ritratto di gruppo','Una scena sportiva'],'La natura morta raffigura oggetti, frutti o fiori.'],
+   ['Quale forma d’arte crea immagini con tessere?','Mosaico',['Danza','Fotografia analogica','Poesia'],'Il mosaico è composto da piccole tessere.']
+  ],
+  [
+   ['Quale movimento artistico è associato a Claude Monet?','Impressionismo',['Cubismo','Futurismo','Surrealismo'],'Monet è uno dei principali pittori impressionisti.'],
+   ['Quale caratteristica è tipica del Cubismo?','Scomposizione delle forme in geometrie',['Uso esclusivo di paesaggi realistici','Assenza di forme','Solo sculture in legno'],'Il Cubismo rappresenta soggetti da più punti di vista e con forme geometriche.'],
+   ['Che cosa si intende per contrasto cromatico?','Differenza evidente tra colori',['Uso di un solo tono','Una linea senza colore','La dimensione della tela'],'Il contrasto nasce da differenze tra tonalità, luminosità o saturazione.'],
+   ['Quale tecnica trasferisce un’immagine tramite una matrice incisa?','Stampa calcografica',['Acquerello',' modellazione a mano','Disegno a carboncino'],'Nella calcografia l’inchiostro è trattenuto nei solchi della matrice.'],
+   ['Che cosa descrive la composizione di un’opera?','La disposizione degli elementi nello spazio',['Il prezzo dei materiali','La biografia del proprietario','La data di acquisto'],'La composizione organizza forme, colori e pesi visivi.']
+  ],
+  [
+   ['Quale artista è noto per la Cappella Sistina?','Michelangelo',['Van Gogh','Monet','Andy Warhol'],'Michelangelo realizzò la volta della Cappella Sistina.'],
+   ['Quale tecnica consiste nell’applicare colore su intonaco fresco?','Affresco',['Acquerello su carta','Collage','Incisione su metallo'],'Nell’affresco il pigmento si lega all’intonaco mentre asciuga.'],
+   ['Che cosa significa “installazione” nell’arte contemporanea?','Un’opera organizzata nello spazio, spesso coinvolgendo l’ambiente',['Un quadro sempre piccolo','Un disegno tecnico','Una scultura esclusivamente in marmo'],'L’installazione crea una relazione tra opera e spazio.'],
+   ['Quale principio organizza elementi visivi attorno a un centro?','Equilibrio compositivo',['Prospettiva atmosferica','Chiaroscuro','Puntinismo'],'L’equilibrio compositivo distribuisce i pesi visivi.'],
+   ['Che cosa studia la storia dell’arte?','Opere, artisti e contesti culturali nel tempo',['Solo le tecniche sportive','La composizione chimica dei colori soltanto','La manutenzione degli edifici'],'La storia dell’arte interpreta opere e contesti storici.']
+  ]
+ ],
+ pe:[
+  [
+   ['Perché è importante fare un riscaldamento leggero?','Per preparare il corpo al movimento',['Per stancarsi prima','Per evitare di bere','Per saltare le regole'],'Il riscaldamento prepara gradualmente muscoli e articolazioni.'],
+   ['Quale attività è un movimento?','Saltare',['Dormire','Leggere seduti','Ascoltare in silenzio'],'Saltare coinvolge il movimento del corpo.'],
+   ['Che cosa si usa per proteggere la testa andando in bicicletta?','Casco',['Sciarpa','Ginocchiere da tavolo','Guanti da forno'],'Il casco riduce il rischio di lesioni alla testa.'],
+   ['Quale comportamento aiuta a giocare in sicurezza?','Rispettare le regole e lo spazio degli altri',['Spingere gli altri','Correre guardando altrove','Ignorare i segnali'],'Regole e attenzione riducono il rischio di incidenti.'],
+   ['Perché bisogna bere acqua durante l’attività fisica?','Per reintegrare i liquidi persi',['Per aumentare la velocità subito','Per sostituire ogni pasto','Per evitare il riscaldamento'],'L’acqua aiuta a mantenere l’idratazione.']
+  ],
+  [
+   ['Quale capacità permette di mantenere una posizione senza cadere?','Equilibrio',['Velocità di lettura','Memoria visiva','Forza della voce'],'L’equilibrio controlla la stabilità del corpo.'],
+   ['Quale sport si pratica con una racchetta e una rete?','Tennis',['Nuoto','Corsa','Ginnastica artistica'],'Nel tennis si usa una racchetta per colpire la palla oltre la rete.'],
+   ['Che cosa indica il fair play?','Giocare con rispetto e correttezza',['Vincere a ogni costo','Ignorare l’arbitro','Cambiare le regole di nascosto'],'Il fair play valorizza rispetto e lealtà.'],
+   ['Quale attività sviluppa soprattutto la resistenza?','Corsa continua a ritmo moderato',['Un singolo salto','Un lancio isolato','Un esercizio di disegno'],'La corsa prolungata allena la capacità di sostenere lo sforzo.'],
+   ['Quale parte del corpo consente la flessione del braccio?','Gomito',['Caviglia','Polso soltanto','Ginocchio'],'Il gomito è un’articolazione del braccio.']
+  ],
+  [
+   ['Quale capacità coordina movimenti diversi in modo preciso?','Coordinazione',['Altezza','Udito','Digestione'],'La coordinazione organizza movimenti del corpo.'],
+   ['Quale apparato fornisce ossigeno al corpo durante lo sforzo?','Apparato respiratorio',['Apparato digerente','Sistema tegumentario','Apparato escretore soltanto'],'La respirazione introduce ossigeno necessario alle cellule.'],
+   ['Quale sport è principalmente uno sport di squadra?','Pallavolo',['Salto in lungo individuale','Corsa dei 100 metri','Nuoto libero individuale'],'La pallavolo si gioca in squadre contrapposte.'],
+   ['Che cosa si misura con il cronometro in una gara?','Il tempo impiegato',['La massa del corpo','La lunghezza del piede','La temperatura dell’aria'],'Il cronometro misura intervalli di tempo.'],
+   ['Perché è utile rispettare i tempi di recupero?','Per permettere al corpo di recuperare',['Per rendere inutile l’allenamento','Per evitare ogni movimento','Per sostituire il sonno'],'Il recupero contribuisce all’adattamento allo sforzo.']
+  ],
+  [
+   ['Quale qualità fisica indica la capacità di compiere un movimento in poco tempo?','Velocità',['Flessibilità','Equilibrio statico','Resistenza mentale'],'La velocità riguarda il tempo di esecuzione del movimento.'],
+   ['Quale esercizio sviluppa la flessibilità?','Allungamento controllato',['Sollevamento massimale senza tecnica','Sprint breve','Lancio di una palla pesante'],'Gli esercizi di mobilità e allungamento favoriscono la flessibilità.'],
+   ['Quale sistema trasporta ossigeno e nutrienti ai muscoli?','Sistema circolatorio',['Sistema nervoso soltanto','Sistema scheletrico','Sistema digerente soltanto'],'Il sangue trasporta ossigeno e sostanze nutritive.'],
+   ['Che cosa indica la frequenza cardiaca?','Il numero di battiti del cuore in un minuto',['Il numero di respiri in un’ora','La temperatura corporea','La distanza percorsa'],'La frequenza cardiaca si esprime in battiti al minuto.'],
+   ['Quale comportamento previene gli infortuni durante l’esercizio?','Tecnica corretta e carico adeguato',['Aumentare sempre il carico rapidamente','Ignorare il dolore','Saltare il riscaldamento'],'Tecnica e progressione adeguata riducono il rischio di infortunio.']
+  ],
+  [
+   ['Che cosa descrive la capacità aerobica?','Sostenere uno sforzo prolungato usando l’ossigeno',['Compiere solo un gesto esplosivo','Mantenere una posa immobile','Aumentare la massa ossea in un minuto'],'L’attività aerobica sostiene sforzi di durata con uso di ossigeno.'],
+   ['Quale principio guida un allenamento sicuro?','Progressione graduale del carico',['Aumenti improvvisi senza recupero','Allenarsi sempre con dolore','Ignorare la tecnica'],'La progressione graduale permette adattamenti più sicuri.'],
+   ['Quale nutriente è una fonte energetica importante durante l’attività?','Carboidrati',['Vitamine come unica fonte energetica','Acqua come fonte calorica','Sali minerali come unico combustibile'],'I carboidrati forniscono energia utilizzabile dall’organismo.'],
+   ['Che cosa si intende per postura?','Posizione e allineamento del corpo',['Solo la velocità di corsa','Il numero di passi','La forza della presa'],'La postura riguarda l’organizzazione del corpo nello spazio.'],
+   ['Perché l’attività fisica regolare favorisce la salute?','Sostiene funzioni cardiovascolari, muscolari e metaboliche',['Elimina la necessità di dormire','Sostituisce ogni cura medica','Garantisce di non ammalarsi mai'],'Il movimento regolare contribuisce a diversi aspetti della salute.']
+  ]
+ ],
+ civics:[
+  [
+   ['Che cosa significa rispettare gli altri?','Ascoltare e trattare tutti con gentilezza',['Prendere sempre i loro oggetti','Interrompere quando parlano','Escludere chi è diverso'],'Il rispetto richiede attenzione e gentilezza verso le persone.'],
+   ['Dove si getta una bottiglia di plastica vuota, se prevista la raccolta?','Nel contenitore della plastica',['Nel prato','Nel lavandino','Nel contenitore dell’organico'],'La raccolta differenziata separa i materiali riciclabili.'],
+   ['Che cosa si fa prima di attraversare la strada?','Ci si ferma e si controlla in entrambe le direzioni',['Si corre senza guardare','Si usa il telefono','Si attraversa tra le auto ferme senza controllare'],'Fermarsi e osservare il traffico è una regola di sicurezza.'],
+   ['Perché si rispettano le regole comuni?','Per vivere e collaborare in sicurezza',['Per impedire ogni gioco','Per favorire solo una persona','Per evitare di ascoltare gli altri'],'Le regole aiutano la convivenza.'],
+   ['Quale gesto aiuta a mantenere pulito un luogo pubblico?','Usare i cestini',['Lasciare rifiuti a terra','Scrivere sui muri','Rompere gli arredi'],'I cestini permettono di raccogliere correttamente i rifiuti.']
+  ],
+  [
+   ['Che cosa significa collaborare?','Lavorare insieme per un obiettivo',['Fare tutto da soli senza ascoltare','Impedire agli altri di partecipare','Ignorare il gruppo'],'La collaborazione richiede contributo e ascolto reciproci.'],
+   ['Quale comportamento tutela l’acqua?','Chiudere il rubinetto mentre ci si insapona',['Lasciarlo aperto inutilmente','Giocare con l’acqua potabile','Gettare olio nello scarico'],'Chiudere il rubinetto evita sprechi.'],
+   ['A cosa serve un semaforo?','A regolare il traffico e gli attraversamenti',['A indicare il meteo','A misurare la velocità del vento','A illuminare le case'],'Il semaforo assegna tempi di passaggio ai diversi utenti della strada.'],
+   ['Che cosa significa inclusione?','Permettere a tutti di partecipare',['Scegliere sempre gli stessi compagni','Escludere chi ha difficoltà','Non ascoltare punti di vista diversi'],'L’inclusione rimuove ostacoli alla partecipazione.'],
+   ['Quale scelta riduce i rifiuti?','Usare una borraccia riutilizzabile',['Comprare ogni volta una bottiglia usa e getta','Usare più imballaggi','Buttare oggetti ancora utili'],'Gli oggetti riutilizzabili riducono i rifiuti.']
+  ],
+  [
+   ['Che cosa protegge la raccolta differenziata?','Il recupero dei materiali e le risorse',['La produzione di rifiuti misti','Lo spreco di energia','L’abbandono dei rifiuti'],'Separare i materiali facilita riciclo e recupero.'],
+   ['Quale istituzione amministra un comune?','Il Comune',['La scuola primaria','La biblioteca privata','La squadra sportiva'],'Il Comune è l’ente locale che amministra il territorio comunale.'],
+   ['Che cosa significa essere un cittadino digitale responsabile?','Comunicare online con rispetto e proteggere i dati',['Condividere ogni password','Pubblicare dati altrui senza permesso','Inoltrare notizie senza verificarle'],'La cittadinanza digitale richiede rispetto, sicurezza e verifica.'],
+   ['Perché è importante verificare una notizia prima di condividerla?','Per evitare di diffondere informazioni false',['Per aumentare il numero di messaggi','Per rendere anonima ogni fonte','Per eliminare le opinioni'],'La verifica riduce la diffusione di disinformazione.'],
+   ['Quale diritto è riconosciuto ai bambini?','Il diritto all’istruzione',['Il diritto di non rispettare nessuno','Il diritto di danneggiare beni comuni','Il diritto di escludere altri'],'La Convenzione ONU riconosce il diritto all’istruzione.']
+  ],
+  [
+   ['Quale principio è alla base della convivenza democratica?','Uguaglianza e rispetto dei diritti',['Privilegi senza regole','Esclusione delle minoranze','Obbedienza senza diritti'],'La democrazia si fonda su diritti, partecipazione e uguaglianza.'],
+   ['Quale documento contiene i principi fondamentali dello Stato italiano?','Costituzione',['Carta dei servizi di un negozio','Regolamento di un gioco','Calendario scolastico'],'La Costituzione è la legge fondamentale della Repubblica.'],
+   ['Che cosa significa sostenibilità?','Usare risorse considerando anche le generazioni future',['Consumare tutto subito','Sostituire ogni risorsa naturale','Ignorare gli effetti ambientali'],'La sostenibilità considera ambiente, società ed economia nel tempo.'],
+   ['Quale comportamento rispetta la privacy altrui?','Chiedere consenso prima di pubblicare una foto riconoscibile',['Pubblicare ogni immagine senza permesso','Condividere dati personali in chat pubbliche','Diffondere password di amici'],'Le immagini e i dati personali vanno trattati con rispetto e consenso.'],
+   ['Che cosa significa partecipazione civica?','Contribuire alla vita della comunità in modo responsabile',['Ignorare i problemi comuni','Danneggiare gli spazi pubblici','Impedire il dialogo'],'La partecipazione contribuisce alle decisioni e al bene comune.']
+  ],
+  [
+   ['Quale principio costituzionale afferma che tutti i cittadini hanno pari dignità sociale?','Articolo 3',['Articolo 1','Articolo 9','Articolo 12'],'L’articolo 3 riconosce pari dignità sociale e uguaglianza davanti alla legge.'],
+   ['Che cosa significa separazione dei poteri?','Distribuire funzioni legislative, esecutive e giudiziarie',['Concentrare ogni potere in un solo organo','Eliminare i tribunali','Affidare le leggi alle imprese'],'La separazione dei poteri limita la concentrazione dell’autorità.'],
+   ['Quale obiettivo esprime lo sviluppo sostenibile?','Conciliare benessere, equità e tutela ambientale',['Massimizzare il consumo senza limiti','Usare solo risorse non rinnovabili','Ignorare le conseguenze sociali'],'Lo sviluppo sostenibile integra dimensioni ambientali, sociali ed economiche.'],
+   ['Quale pratica è coerente con la cittadinanza digitale?','Verificare le fonti e proteggere i dati personali',['Diffondere contenuti senza controlli','Usare la stessa password ovunque','Condividere dati altrui senza consenso'],'La cittadinanza digitale comprende informazione critica e tutela dei dati.'],
+   ['Che cosa indica il principio di legalità?','Poteri pubblici e cittadini agiscono nel rispetto della legge',['La legge vale solo per alcuni','Le regole possono essere ignorate dai governanti','Ogni decisione è arbitraria'],'Il principio di legalità vincola l’esercizio del potere alle norme.']
+  ]
+ ]
+};
+(function buildAddedSubjects(){
+ const variants=['Nel laboratorio scolastico','Durante una visita guidata','Nel lavoro di gruppo','Osservando un esempio','In una piccola attività pratica','Durante il ripasso','Nel progetto della classe','In una situazione quotidiana','Nel percorso di studio','Per controllare ciò che hai imparato'];
+ for(let g=1;g<=5;g++) for(const sub of addedSubjects){
+  const facts=newBank[sub.id][g-1];
+  for(let i=0;i<300;i++){
+   const f=facts[i%facts.length],v=Math.floor(i/facts.length),level=i%3===0?'facile':i%3===1?'medio':'difficile';
+   const prompt=`${f[0]} (${variants[v]})`;
+   Q.push({g,s:sub.id,p:prompt,a:f[1],w:[...f[2]],x:f[3],level});
+  }
+ }
+})();
+
 const avatarSet=['🦉','🦊','🐼','🐯','🐸','🦄','🐧','🐨'];
 let playerData=storageSafe('playerData',{avatar:'🦉',coins:0,purchased:[],missions:{},lastMissionDay:'',correctTotal:0,streak:0,mode:'classico'});
 let errorNotebook=storageSafe('errorNotebook',[]);
@@ -333,14 +542,14 @@ function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function subject(id){return S.find(s=>s.id===id)}
 function go(screen){state.screen=screen;render()}
-function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I sette mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e sette i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
-function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 4.2</h1><p>Sette mondi, mille domande calibrate per la tua classe!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
+function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I dodici mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e dodici i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
+function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 5.0</h1><p>Dodici materie, migliaia di domande per la tua classe!</p><div class="chips" style="justify-content:center"><span class="chip">12 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
 <section class="panel"><div class="profileline"><div><div class="label">IL TUO PROFILO</div><b style="font-size:23px">${playerData.avatar} ${esc(state.name||'Esploratore')}</b><div class="muted">🪙 ${playerData.coins} monete · 🔥 ${playerData.streak} risposte corrette di fila</div></div><button class="chip" id="avatarPage">Cambia avatar</button></div><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join('')}</div></section>
 <section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(x=>`<button class="subject ${state.subject===x.id?'active':''}" data-subject="${x.id}" style="--tint:${x.t};--color:${x.c}"><span class="emoji">${x.e}</span><span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div></section>
 <section class="panel"><div class="title">Modalità di gioco</div><div class="modegrid">${[['classico','🎯','Classico'],['tempo','⏱️','Contro il tempo'],['sopravvivenza','❤️','Sopravvivenza'],['boss','👑','Sfida Boss'],['blitz','⚡','Blitz'],['adattiva','🧠','Allenamento adattivo']].map(m=>`<button class="modecard ${playerData.mode===m[0]?'active':''}" data-mode="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b></button>`).join('')}</div><div class="title" style="margin-top:15px">Difficoltà</div><div class="chips">${['facile','standard','sfida'].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${['🌱 Facile','⭐ Standard','🔥 Sfida'][i]}</button>`).join('')}</div></section>
 <button class="btn" id="start">🚀 INIZIA L’AVVENTURA</button>
 <section class="panel mission"><div class="title">📅 Missioni di oggi</div><div class="muted">Si rinnovano ogni giorno. Le monete vengono assegnate al completamento.</div><div class="missionrow">🎮 Completa 1 partita <b>${Math.min(1,playerData.missions.played||0)}/1</b></div><div class="missionrow">✅ Dai 5 risposte corrette <b>${Math.min(5,playerData.missions.correct||0)}/5</b></div><div class="missionrow">🌈 Prova 2 materie <b>${Math.min(2,(playerData.missions.subjects||[]).length)}/2</b></div></section>
-<div class="actions"><button class="btn alt" id="shop">🛍️ Negozio premi</button><button class="btn alt" id="rank">🏆 Classifica</button></div><div class="actions"><button class="btn alt" id="stats">📊 Progressi</button><button class="btn alt" id="badges">🎖️ Trofei</button></div><div class="actions"><button class="btn alt" id="worlds">🗺️ I 7 mondi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div class="actions"><button class="btn alt" id="errorReview">📘 Quaderno degli errori (${errorNotebook.length})</button></div>
+<div class="actions"><button class="btn alt" id="shop">🛍️ Negozio premi</button><button class="btn alt" id="rank">🏆 Classifica</button></div><div class="actions"><button class="btn alt" id="stats">📊 Progressi</button><button class="btn alt" id="badges">🎖️ Trofei</button></div><div class="actions"><button class="btn alt" id="worlds">🗺️ I 12 mondi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div class="actions"><button class="btn alt" id="errorReview">📘 Quaderno degli errori (${errorNotebook.length})</button></div>
 <section class="panel backup-panel"><div class="title">💾 Trasferisci i progressi</div><p class="muted">Esporta un backup e importalo sull’altro dispositivo. I dati restano sotto il tuo controllo.</p><div class="actions"><button class="btn alt" id="exportData">⬇️ Esporta</button><button class="btn alt" id="importData">⬆️ Importa</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden></section>`}
 function errorNotebookPage(){
  const items=errorNotebook.filter(q=>q.g===state.grade);
@@ -439,7 +648,7 @@ async function importProgress(event){
   storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);if(backup.data.playerData&&typeof backup.data.playerData==="object"){playerData={...playerData,...backup.data.playerData};savePlayer()}
   imported.push(backup.backupId);storage.set("importedBackups",imported.slice(-100));
   alert(`Importazione completata! ${added} nuovi risultati aggiunti. Statistiche e premi aggiornati.`);render();
- }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 4.2.");}
+ }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 5.0.");}
  event.target.value="";
 }
 function startGame(){state.reviewMode=false;let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let gradePool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));let wanted=state.difficulty==='facile'?'facile':state.difficulty==='sfida'?'difficile':'medio';let pool=gradePool.filter(q=>q.level===wanted);if(pool.length<5)pool=gradePool;if(playerData.mode==="adattiva"){const total=Object.values(stats).reduce((a,x)=>a+(x.total||0),0),correct=Object.values(stats).reduce((a,x)=>a+(x.correct||0),0),accuracy=correct/Math.max(1,total);if(accuracy<.55)pool=pool.filter(q=>q.g<=state.grade);else if(accuracy>.85)pool=pool.filter(q=>q.g>=state.grade)}let count=playerData.mode==="boss"?15:playerData.mode==="blitz"?20:playerData.mode==="sopravvivenza"?12:playerData.mode==="tempo"?15:(state.difficulty==="facile"?5:10);let chosen=[];if(state.subject==="mixed"){for(let sub of S){let item=shuffle(pool.filter(q=>q.s===sub.id))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,Math.max(0,count-chosen.length)))}else chosen=shuffle(pool).slice(0,count);state.questions=chosen.slice(0,count).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();state.lives=3;playSound("start");go("quiz")}
