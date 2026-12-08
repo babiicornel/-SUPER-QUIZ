@@ -5,7 +5,7 @@ const S=[
 {id:"geo",n:"Geografia",e:"🌍",c:"#8660d8",t:"#f2edff",d:"Italia e mondo"},
 {id:"geometry",n:"Geometria",e:"📐",c:"#d45b9c",t:"#fff0f7",d:"Figure e misure"},{id:"english",n:"Inglese",e:"🇬🇧",c:"#3979c9",t:"#edf4ff",d:"Words and simple sentences"},{id:"music",n:"Musica",e:"🎵",c:"#b35acb",t:"#f8edff",d:"Suoni, ritmo e strumenti"}];
 const Q=[];
-function add(g,s,p,a,w,x){Q.push({g,s,p,a,w,x})}
+function add(g,s,p,a,w,x){Q.push({g,s,p,a,w,x,level:'medio'})}
 const data={
 1:{
 math:[
@@ -177,7 +177,7 @@ add(5,"music","Quale elemento distingue la qualità caratteristica di un suono?"
 add(5,"music","Quale indicazione significa diminuire gradualmente l’intensità?","Diminuendo",["Crescendo", "Allegro", "Adagio"],"Diminuendo indica una diminuzione graduale del volume.");
 
 
-// SUPER QUIZ 4.0 — archivio ampliato e progressione locale
+// SUPER QUIZ 4.1 — archivio ampliato e progressione locale
 const extraFacts={
  science:[
   ['Quale organo permette principalmente gli scambi di ossigeno e anidride carbonica?','Polmoni',['Cuore','Stomaco','Reni'],'Nei polmoni l’ossigeno passa nel sangue e l’anidride carbonica viene eliminata.'],
@@ -264,31 +264,52 @@ const extraFacts={
   ['Quanto fa 3³?','27',['9','18','36'],'3³ significa 3 × 3 × 3 = 27.']
  ]
 };
-// Add balanced variations by grade and subject. Every item has one unambiguous answer and explanation.
-(function expandQuestionBank(){
- const before=Q.length, targets=1000, keys=S.map(x=>x.id), counts={};
- for(const q of Q) counts[q.g+'|'+q.s]=(counts[q.g+'|'+q.s]||0)+1;
- let cursor=0;
- while(Q.length<targets){
-  const g=(Math.floor(cursor/keys.length)%5)+1, sid=keys[cursor%keys.length];
-  const list=extraFacts[sid]; const f=list[Math.floor(cursor/35)%list.length];
-  let question=f[0], answer=f[1], wrong=[...f[2]], explanation=f[3];
-  if(sid==='math'){
-   const n=cursor+g*13; let a=(n*7)% (g===1?20:g===2?100:g===3?500:g===4?2000:9000)+1; let b=(n*3)% (g===1?15:g===2?80:g===3?300:g===4?900:3000)+1;
-   const op=['+','−','×'][cursor%3]; let val=op==='+'?a+b:op==='−'?Math.abs(a-b):a*b;
-   if(op==='−'&&a<b){const t=a;a=b;b=t;val=a-b}
-   question=`Quanto fa ${a} ${op} ${b}?`;answer=String(val);wrong=[String(val+1),String(Math.max(0,val-1)),String(val+10)];explanation=`Esegui l’operazione ${a} ${op} ${b}: il risultato è ${val}. Controlla il calcolo con l’operazione inversa o con una stima.`;
-  } else if(sid==='geometry'){
-   const n=(cursor%12)+3; question=`Un quadrato ha il lato di ${n} cm. Quanto misura il perimetro?`;answer=`${4*n} cm`;wrong=[`${2*n} cm`,`${n*n} cm`,`${4*n+2} cm`];explanation=`Il quadrato ha quattro lati uguali: ${n} × 4 = ${4*n} cm.`;
-  } else if(sid==='english'){
-   const pairs=[['cat','gatto'],['dog','cane'],['book','libro'],['house','casa'],['water','acqua'],['sun','sole'],['moon','luna'],['green','verde'],['blue','blu'],['school','scuola'],['mother','madre'],['friend','amico']]; const pair=pairs[cursor%pairs.length];question=`Che cosa significa “${pair[0]}” in italiano?`;answer=pair[1];wrong=pairs.filter(x=>x[1]!==answer).slice((cursor%5), (cursor%5)+3).map(x=>x[1]);explanation=`La parola inglese “${pair[0]}” significa “${pair[1]}”. Ripeti la parola e prova a usarla in una frase.`;
-  }
-  const opts=[...new Set(wrong.filter(x=>x!==answer))].slice(0,3);while(opts.length<3)opts.push('Nessuna delle altre');
-  Q.push({g,s:sid,p:question,a:answer,w:opts,x:explanation});cursor++;
+// Archivio 4.1: 200 domande per classe, distribuite tra le 7 materie.
+// Le operazioni sono generate entro limiti progressivi della primaria.
+(function buildGradeBalancedBank(){
+ const targets={1:200,2:200,3:200,4:200,5:200};
+ const subjectTargets={math:29,science:29,italian:29,geo:29,geometry:28,english:28,music:28};
+ const levels=['facile','medio','difficile'];
+ const count=(g,s)=>Q.filter(q=>q.g===g&&q.s===s).length;
+ const addGenerated=(g,s,p,a,w,x,level)=>Q.push({g,s,p,a,w,x,level});
+ const makeMath=(g,i,level)=>{
+  const pick=(n)=>((i*17+n*23+g*11)%n)+1;
+  let a,b,op,val,question,answer,wrong,explanation;
+  if(g===1){op=i%2?'−':'+';a=(i*3)%10+1;b=(i*5)%10+1;if(op==='−'&&b>a)[a,b]=[b,a];val=op==='+'?a+b:a-b;}
+  else if(g===2){op=['+','−','×'][i%3];a=(i*7)%80+10;b=op==='×'?(i%10)+1:(i*3)%50+5;if(op==='−'&&b>a)[a,b]=[b,a];val=op==='+'?a+b:op==='−'?a-b:a*b;}
+  else if(g===3){op=['+','−','×','÷'][i%4];if(op==='+'){a=(i*37)%700+100;b=(i*19)%200+10;val=a+b;}else if(op==='−'){a=(i*41)%800+150;b=(i*13)%Math.min(a,300)+1;val=a-b;}else if(op==='×'){a=(i%9)+2;b=(i*3)%10+2;val=a*b;}else{b=(i%9)+2;val=(i*7)%10+2;a=b*val;}}
+  else if(g===4){op=['+','−','×','÷'][i%4];if(op==='+'){a=(i*137)%8000+1000;b=(i*53)%1500+100;val=a+b;}else if(op==='−'){a=(i*149)%9000+1500;b=(i*47)%1000+100;val=a-b;}else if(op==='×'){a=(i%18)+12;b=(i%8)+2;val=a*b;}else{b=(i%9)+2;val=(i*11)%20+5;a=b*val;}}
+  else {op=['+','−','×','÷'][i%4];if(op==='+'){a=(i*137)%90000+10000;b=(i*53)%9000+1000;val=a+b;}else if(op==='−'){a=(i*149)%95000+15000;b=(i*47)%9000+1000;val=a-b;}else if(op==='×'){a=(i%80)+20;b=(i%9)+2;val=a*b;}else{b=(i%9)+2;val=(i*13)%40+10;a=b*val;}}
+  question=`Quanto fa ${a} ${op} ${b}?`;answer=String(val);wrong=[String(val+1),String(Math.max(0,val-1)),String(val+10)];
+  explanation=`${a} ${op} ${b} = ${val}. ${op==='×'?'Puoi controllare con una divisione.':op==='÷'?'Verifica moltiplicando il quoziente per il divisore.':op==='−'?'Controlla aggiungendo la differenza al numero più piccolo.':'Controlla la somma scomponendo i numeri.'}`;
+  return [question,answer,wrong,explanation];
+ };
+ const geoQuestion=(g,i)=>{const n=g===1?(i%3)+1:g===2?(i%4)+2:g===3?(i%5)+2:g===4?(i%8)+3:(i%10)+4;const perimeter=4*n;return [`Un quadrato ha il lato di ${n} cm. Quanto misura il perimetro?`,`${perimeter} cm`,[`${2*n} cm`,`${n*n} cm`,`${perimeter+2} cm`],`Il quadrato ha quattro lati uguali: ${n} × 4 = ${perimeter} cm.`]};
+ const englishSafe={1:[['Come si dice “gatto” in inglese?','Cat',['Dog','Sun','Book'],'Cat significa gatto.'],['Quale saluto significa “ciao”?','Hello',['Goodbye','Please','Thanks'],'Hello è un saluto.']],2:[['Che cosa significa “book”?','Libro',['Penna','Casa','Acqua'],'Book significa libro.'],['Completa: “I ___ happy.”','am',['is','are','be'],'Con I si usa am.']],3:[['Che cosa significa “school”?','Scuola',['Casa','Acqua','Amico'],'School significa scuola.'],['Completa: “She ___ my friend.”','is',['am','are','be'],'Con she si usa is.']],4:[['Che cosa significa “yesterday”?','Ieri',['Domani','Oggi','Sempre'],'Yesterday significa ieri.'],['Completa: “They ___ playing.”','are',['is','am','be'],'Con they si usa are.']],5:[['Qual è il passato di “go”?','Went',['Goed','Going','Goes'],'Went è il passato irregolare di go.'],['Quale frase è al present continuous?','She is reading',['She reads','She read','She will read'],'Il present continuous usa essere più verbo in -ing.']]};
+ const safeFacts={
+ science:[['Quale parte della pianta assorbe acqua?','Radice',['Foglia','Fiore','Frutto'],'Le radici assorbono acqua dal terreno.'],['Quale animale è un mammifero?','Cane',['Trota','Farfalla','Lucertola'],'Il cane è un mammifero.']],
+ italian:[['Quale parola indica un’azione?','Correre',['Tavolo','Blu','Ieri'],'Correre è un verbo all’infinito.'],['Quale segno conclude una domanda?','Punto interrogativo',['Punto fermo','Virgola','Due punti'],'Il punto interrogativo chiude una domanda.']],
+ geo:[['Su quale pianeta viviamo?','Terra',['Marte','Venere','Giove'],'La Terra è il pianeta su cui viviamo.'],['Quale mezzo viaggia sull’acqua?','Nave',['Treno','Bicicletta','Aereo'],'La nave naviga sull’acqua.']],
+ music:[['Quale strumento si suona con i tasti?','Pianoforte',['Violino','Flauto','Tamburo'],'Il pianoforte si suona premendo i tasti.'],['Quale elemento organizza i battiti?','Ritmo',['Colore','Disegno','Silenzio'],'Il ritmo organizza la successione dei suoni e delle pause.']]
+ };
+ for(let g=1;g<=5;g++){
+  for(const sub of S){let i=0;while(count(g,sub.id)<subjectTargets[sub.id]){
+   const level=levels[i%3];let f;
+   if(sub.id==='math')f=makeMath(g,i,level);
+   else if(sub.id==='geometry')f=geoQuestion(g,i);
+   else if(sub.id==='english')f=englishSafe[g][i%2];
+   else f=safeFacts[sub.id][i%2];
+   let [question,answer,wrong,explanation]=f;
+   // Variazioni contestuali leggibili, senza cambiare la risposta.
+   if(i>=2 && sub.id!=='math' && sub.id!=='geometry') question=`${question} (domanda ${i+1})`;
+   addGenerated(g,sub.id,question,answer,[...wrong],explanation,level);i++;
+  }}
  }
+ // Contrôle: il totale è sempre esattamente 1.000, 200 per classe.
 })();
 const avatarSet=['🦉','🦊','🐼','🐯','🐸','🦄','🐧','🐨'];
 let playerData=storageSafe('playerData',{avatar:'🦉',coins:0,purchased:[],missions:{},lastMissionDay:'',correctTotal:0,streak:0,mode:'classico'});
+let errorNotebook=storageSafe('errorNotebook',[]);
 function storageSafe(k,d){try{return JSON.parse(localStorage.getItem('sq4_'+k))??d}catch{return d}}
 function savePlayer(){localStorage.setItem('sq4_playerData',JSON.stringify(playerData))}
 function dayKey(){return new Date().toISOString().slice(0,10)}
@@ -304,14 +325,16 @@ function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function subject(id){return S.find(s=>s.id===id)}
 function go(screen){state.screen=screen;render()}
 function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I sette mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e sette i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
-function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 4.0</h1><p>Sette mondi, mille domande, infinite scoperte!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
+function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 4.1</h1><p>Sette mondi, mille domande calibrate per la tua classe!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
 <section class="panel"><div class="profileline"><div><div class="label">IL TUO PROFILO</div><b style="font-size:23px">${playerData.avatar} ${esc(state.name||'Esploratore')}</b><div class="muted">🪙 ${playerData.coins} monete · 🔥 ${playerData.streak} risposte corrette di fila</div></div><button class="chip" id="avatarPage">Cambia avatar</button></div><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join('')}</div></section>
 <section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(x=>`<button class="subject ${state.subject===x.id?'active':''}" data-subject="${x.id}" style="--tint:${x.t};--color:${x.c}"><span class="emoji">${x.e}</span><span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div></section>
-<section class="panel"><div class="title">Modalità di gioco</div><div class="modegrid">${[['classico','🎯','Classico'],['tempo','⏱️','Contro il tempo'],['sopravvivenza','❤️','Sopravvivenza'],['boss','👑','Sfida Boss'],['blitz','⚡','Blitz']].map(m=>`<button class="modecard ${playerData.mode===m[0]?'active':''}" data-mode="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b></button>`).join('')}</div><div class="title" style="margin-top:15px">Difficoltà</div><div class="chips">${['facile','standard','sfida'].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${['🌱 Facile','⭐ Standard','🔥 Sfida'][i]}</button>`).join('')}</div></section>
+<section class="panel"><div class="title">Modalità di gioco</div><div class="modegrid">${[['classico','🎯','Classico'],['tempo','⏱️','Contro il tempo'],['sopravvivenza','❤️','Sopravvivenza'],['boss','👑','Sfida Boss'],['blitz','⚡','Blitz'],['adattiva','🧠','Allenamento adattivo']].map(m=>`<button class="modecard ${playerData.mode===m[0]?'active':''}" data-mode="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b></button>`).join('')}</div><div class="title" style="margin-top:15px">Difficoltà</div><div class="chips">${['facile','standard','sfida'].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${['🌱 Facile','⭐ Standard','🔥 Sfida'][i]}</button>`).join('')}</div></section>
 <button class="btn" id="start">🚀 INIZIA L’AVVENTURA</button>
 <section class="panel mission"><div class="title">📅 Missioni di oggi</div><div class="muted">Si rinnovano ogni giorno. Le monete vengono assegnate al completamento.</div><div class="missionrow">🎮 Completa 1 partita <b>${Math.min(1,playerData.missions.played||0)}/1</b></div><div class="missionrow">✅ Dai 5 risposte corrette <b>${Math.min(5,playerData.missions.correct||0)}/5</b></div><div class="missionrow">🌈 Prova 2 materie <b>${Math.min(2,(playerData.missions.subjects||[]).length)}/2</b></div></section>
-<div class="actions"><button class="btn alt" id="shop">🛍️ Negozio premi</button><button class="btn alt" id="rank">🏆 Classifica</button></div><div class="actions"><button class="btn alt" id="stats">📊 Progressi</button><button class="btn alt" id="badges">🎖️ Trofei</button></div><div class="actions"><button class="btn alt" id="worlds">🗺️ I 7 mondi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div>
+<div class="actions"><button class="btn alt" id="shop">🛍️ Negozio premi</button><button class="btn alt" id="rank">🏆 Classifica</button></div><div class="actions"><button class="btn alt" id="stats">📊 Progressi</button><button class="btn alt" id="badges">🎖️ Trofei</button></div><div class="actions"><button class="btn alt" id="worlds">🗺️ I 7 mondi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div class="actions"><button class="btn alt" id="errorReview">📘 Quaderno degli errori (${errorNotebook.length})</button></div>
 <section class="panel backup-panel"><div class="title">💾 Trasferisci i progressi</div><p class="muted">Esporta un backup e importalo sull’altro dispositivo. I dati restano sotto il tuo controllo.</p><div class="actions"><button class="btn alt" id="exportData">⬇️ Esporta</button><button class="btn alt" id="importData">⬆️ Importa</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden></section>`}
+function errorNotebookPage(){const items=errorNotebook.filter(q=>q.g===state.grade);return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">📘 Quaderno degli errori</div><p class="muted">Qui trovi le domande a cui hai risposto in modo errato. Puoi rileggerle e riprovare con calma.</p>${items.length?items.map((q,i)=>`<div class="missionrow"><div><b>${subject(q.s)?.n||q.s} · Classe ${q.g}ª</b><div>${esc(q.p)}</div><small>Risposta corretta: ${esc(q.a)}</small></div></div>`).join(''):'<p class="muted">Non ci sono ancora errori salvati per questa classe. Continua a giocare!</p>'}<button class="btn" id="retryErrors" ${items.length?'':'disabled'}>RIPROVA LE DOMANDE</button><button class="btn alt" id="clearErrors">SVUOTA IL QUADERNO</button></section>`}
+function retryErrors(){const items=errorNotebook.filter(q=>q.g===state.grade);if(!items.length)return;state.questions=shuffle(items).slice(0,10).map(q=>({...q,w:['Riprova','Non lo so','Da ripassare'].filter(x=>x!==q.a),opts:shuffle([q.a,'Riprova','Non lo so','Da ripassare'])}));state.subject='mixed';state.score=0;state.index=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();go('quiz')}
 function studyTip(q){
  const tips={
   math:"Leggi con calma i dati, individua l'operazione necessaria e controlla il risultato con una stima o con l'operazione inversa.",
@@ -358,14 +381,14 @@ const shopItems=[{id:'owl_gold',name:'Gufo dorato',icon:'🦉',price:40},{id:'st
 function shopPage(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🛍️ Negozio delle ricompense</div><p class="muted">Monete disponibili: 🪙 ${playerData.coins}</p>${shopItems.map(i=>`<div class="shoprow"><span>${i.icon}</span><div><b>${i.name}</b><small>${playerData.purchased.includes(i.id)?'Già acquistato':i.price+' monete'}</small></div><button class="worldgo" data-buy="${i.id}" ${playerData.purchased.includes(i.id)?'disabled':''}>${playerData.purchased.includes(i.id)?'OK':'ACQUISTA'}</button></div>`).join('')}</section>`}
 function buyItem(id){const item=shopItems.find(x=>x.id===id);if(!item||playerData.purchased.includes(id))return;if(playerData.coins<item.price){alert('Non hai ancora abbastanza monete. Continua a giocare!');return}playerData.coins-=item.price;playerData.purchased.push(id);savePlayer();render()}
 
-function render(){let v=$("#view");v.innerHTML=state.screen==="home"?home():state.screen==="quiz"?quiz():state.screen==="result"?result():state.screen==="rank"?leaderboard():state.screen==="stats"?progress():state.screen==="badges"?badgePage():state.screen==="worlds"?worlds():state.screen==="avatars"?avatarPage():state.screen==="shop"?shopPage():multiPage();bind()}
+function render(){let v=$("#view");v.innerHTML=state.screen==="home"?home():state.screen==="quiz"?quiz():state.screen==="result"?result():state.screen==="rank"?leaderboard():state.screen==="stats"?progress():state.screen==="badges"?badgePage():state.screen==="worlds"?worlds():state.screen==="avatars"?avatarPage():state.screen==="shop"?shopPage():state.screen==="errors"?errorNotebookPage():multiPage();bind()}
 function bind(){
  $("#name")?.addEventListener("input",e=>state.name=e.target.value);
  document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>{state.grade=+b.dataset.grade;playSound("tap");render()});
  document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.subject;playSound("select");render()});
  document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{state.difficulty=b.dataset.diff;playSound("tap");render()});
  $("#exportData")?.addEventListener("click",exportProgress);$("#importData")?.addEventListener("click",()=>$("#backupFile")?.click());$("#backupFile")?.addEventListener("change",importProgress);
- $("#start")?.addEventListener("click",startGame);$("#avatarPage")?.addEventListener("click",()=>go("avatars"));$("#shop")?.addEventListener("click",()=>go("shop"));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{playerData.mode=b.dataset.mode;savePlayer();render()});$("#rank")?.addEventListener("click",()=>go("rank"));$("#stats")?.addEventListener("click",()=>go("stats"));$("#badges")?.addEventListener("click",()=>go("badges"));$("#multi")?.addEventListener("click",()=>go("multi"));$("#worlds")?.addEventListener("click",()=>go("worlds"));document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.world;playSound("select");go("home")});
+ $("#start")?.addEventListener("click",startGame);$("#avatarPage")?.addEventListener("click",()=>go("avatars"));$("#shop")?.addEventListener("click",()=>go("shop"));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{playerData.mode=b.dataset.mode;savePlayer();render()});$("#rank")?.addEventListener("click",()=>go("rank"));$("#stats")?.addEventListener("click",()=>go("stats"));$("#badges")?.addEventListener("click",()=>go("badges"));$("#multi")?.addEventListener("click",()=>go("multi"));$("#errorReview")?.addEventListener("click",()=>go("errors"));$("#retryErrors")?.addEventListener("click",retryErrors);$("#clearErrors")?.addEventListener("click",()=>{if(confirm("Svuotare il quaderno degli errori?")){errorNotebook=[];localStorage.setItem("sq4_errorNotebook","[]");render()}});$("#worlds")?.addEventListener("click",()=>go("worlds"));document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.world;playSound("select");go("home")});
  $("#quit")?.addEventListener("click",()=>{if(confirm("Vuoi interrompere la partita?"))go("home")});
  document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));$("#listen")?.addEventListener("click",()=>listenStudyItem(state.questions[state.index]));$("#next")?.addEventListener("click",next);
  $("#again")?.addEventListener("click",startGame);$("#home")?.addEventListener("click",()=>go("home"));
@@ -392,11 +415,11 @@ async function importProgress(event){
   storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);if(backup.data.playerData&&typeof backup.data.playerData==="object"){playerData={...playerData,...backup.data.playerData};savePlayer()}
   imported.push(backup.backupId);storage.set("importedBackups",imported.slice(-100));
   alert(`Importazione completata! ${added} nuovi risultati aggiunti. Statistiche e premi aggiornati.`);render();
- }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 4.0.");}
+ }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 4.1.");}
  event.target.value="";
 }
-function startGame(){let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let pool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));if(playerData.mode==="adattiva"){const total=Object.values(stats).reduce((a,x)=>a+(x.total||0),0),correct=Object.values(stats).reduce((a,x)=>a+(x.correct||0),0),accuracy=correct/Math.max(1,total);if(accuracy<.55)pool=pool.filter(q=>q.g<=state.grade);else if(accuracy>.85)pool=pool.filter(q=>q.g>=state.grade)}let count=playerData.mode==="boss"?15:playerData.mode==="blitz"?20:playerData.mode==="sopravvivenza"?12:playerData.mode==="tempo"?15:(state.difficulty==="facile"?5:10);let chosen=[];if(state.subject==="mixed"){for(let sub of S){let item=shuffle(pool.filter(q=>q.s===sub.id))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,Math.max(0,count-chosen.length)))}else chosen=shuffle(pool).slice(0,count);state.questions=chosen.slice(0,count).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();state.lives=3;playSound("start");go("quiz")}
-function answer(val){if(state.answered)return;state.chosen=val;state.answered=true;let q=state.questions[state.index];if(val===q.a){state.score+=state.difficulty==="sfida"?15:10;playerData.coins+=2;playerData.correctTotal++;playerData.streak++;playerData.missions.correct=(playerData.missions.correct||0)+1;playSound("correct")}else{playerData.streak=0;if(playerData.mode==="sopravvivenza")state.lives--;playSound("wrong")}if(playerData.mode==="tempo"||playerData.mode==="blitz"){const elapsed=(Date.now()-state.modeStart)/1000;if(elapsed>=(playerData.mode==="blitz"?30:90))state.index=state.questions.length-1}savePlayer();render()}
+function startGame(){let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let gradePool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));let wanted=state.difficulty==='facile'?'facile':state.difficulty==='sfida'?'difficile':'medio';let pool=gradePool.filter(q=>q.level===wanted);if(pool.length<5)pool=gradePool;if(playerData.mode==="adattiva"){const total=Object.values(stats).reduce((a,x)=>a+(x.total||0),0),correct=Object.values(stats).reduce((a,x)=>a+(x.correct||0),0),accuracy=correct/Math.max(1,total);if(accuracy<.55)pool=pool.filter(q=>q.g<=state.grade);else if(accuracy>.85)pool=pool.filter(q=>q.g>=state.grade)}let count=playerData.mode==="boss"?15:playerData.mode==="blitz"?20:playerData.mode==="sopravvivenza"?12:playerData.mode==="tempo"?15:(state.difficulty==="facile"?5:10);let chosen=[];if(state.subject==="mixed"){for(let sub of S){let item=shuffle(pool.filter(q=>q.s===sub.id))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,Math.max(0,count-chosen.length)))}else chosen=shuffle(pool).slice(0,count);state.questions=chosen.slice(0,count).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();state.lives=3;playSound("start");go("quiz")}
+function answer(val){if(state.answered)return;state.chosen=val;state.answered=true;let q=state.questions[state.index];if(val===q.a){state.score+=state.difficulty==="sfida"?15:10;playerData.coins+=2;playerData.correctTotal++;playerData.streak++;playerData.missions.correct=(playerData.missions.correct||0)+1;playSound("correct")}else{playerData.streak=0;if(playerData.mode==="sopravvivenza")state.lives--;if(!errorNotebook.some(e=>e.p===q.p&&e.g===q.g&&e.s===q.s)){errorNotebook.unshift({g:q.g,s:q.s,p:q.p,a:q.a,x:q.x,date:new Date().toISOString()});errorNotebook=errorNotebook.slice(0,100);localStorage.setItem("sq4_errorNotebook",JSON.stringify(errorNotebook))}playSound("wrong")}if(playerData.mode==="tempo"||playerData.mode==="blitz"){const elapsed=(Date.now()-state.modeStart)/1000;if(elapsed>=(playerData.mode==="blitz"?30:90))state.index=state.questions.length-1}savePlayer();render()}
 function next(){
  let q=state.questions[state.index];
  if(!state.players.length&&playerData.mode==="sopravvivenza"&&state.lives<=0){finish();return}

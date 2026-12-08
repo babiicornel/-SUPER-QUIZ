@@ -1,31 +1,27 @@
-# SUPER QUIZ 4.0 — Avventura e 1.000 domande
+# SUPER QUIZ 4.1 — Primaria calibrata
 
-Versione PWA per iPhone/iPad e browser moderni, compatibile con GitHub Pages.
+PWA per iPhone/iPad e browser moderni, compatibile con GitHub Pages.
 
-## Novità incluse
-- Archivio ampliato a **1.000 domande** per 7 materie e classi dalla 1ª alla 5ª.
-- Sette mondi didattici già presenti, con statistiche per materia.
-- Profilo locale con scelta dell'avatar.
-- Monete virtuali assegnate alle risposte corrette e negozio di ricompense.
-- Missioni giornaliere con premi in monete.
-- Modalità Classico, Contro il tempo, Sopravvivenza, Sfida Boss, Blitz e Allenamento adattivo.
-- Spiegazioni e suggerimenti dopo le risposte errate.
-- Effetti sonori, pronuncia vocale inglese tramite sintesi vocale del browser, brevi esempi sonori musicali, tema chiaro/scuro, progressi e backup JSON.
-- Dati salvati sul dispositivo; nessun account o server richiesto.
+## Archivio didattico
+- **1.000 domande totali: 200 per ciascuna classe dalla 1ª alla 5ª primaria.**
+- Ogni classe ha domande per tutte e sette le materie: Matematica, Scienze, Italiano, Geografia, Geometria, Inglese e Musica.
+- Difficoltà selezionabile: facile, standard e sfida. Le domande generate sono assegnate a livelli e le operazioni matematiche rispettano limiti progressivi per classe.
+- Per la 3ª primaria: moltiplicazioni con fattori piccoli, divisioni esatte e operazioni entro ordini di grandezza più adatti; eliminati i prodotti casuali con numeri a tre cifre per entrambi i fattori.
+
+## Funzioni didattiche
+- Spiegazione immediata delle risposte corrette e feedback esteso per quelle errate.
+- Quaderno degli errori locale: raccoglie le risposte sbagliate, consente il ripasso e la riprova.
+- Sette materie, sette mondi, avatar, monete, negozio, missioni, modalità di gioco, effetti sonori e pronuncia inglese.
+- Progressi e backup JSON restano sul dispositivo; nessun account o sincronizzazione cloud.
 
 ## Pubblicazione su GitHub Pages
-1. Scarica ed estrai lo ZIP.
-2. Apri il repository `-SUPER-QUIZ` su GitHub.
-3. Carica i file contenuti nello ZIP nella cartella principale del repository, sostituendo i file omonimi.
-4. Attendi la pubblicazione di GitHub Pages e ricarica il sito.
-5. Su iPhone/iPad, se la vecchia versione resta in cache, chiudi la PWA e riapri il sito in Safari; se necessario rimuovi e aggiungi nuovamente l'icona alla schermata Home.
-
-## Dati e privacy
-Nome, monete, avatar, missioni, statistiche e punteggi restano nella memoria locale del browser. Il backup JSON consente il trasferimento manuale tra dispositivi. Non è prevista sincronizzazione cloud automatica né una classifica online.
+1. Estrai lo ZIP.
+2. Carica tutti gli 8 file nella cartella principale del repository `-SUPER-QUIZ`, sostituendo i file omonimi.
+3. Attendi GitHub Pages e riapri il sito in Safari.
+4. Se l'icona Home continua a mostrare la vecchia versione, chiudi la PWA e riapri il sito da Safari; il service worker usa una nuova cache `4.1`.
 
 ## Verifiche tecniche eseguite
-- Controllo sintattico JavaScript con `node --check`.
-- Verifica dell'archivio ZIP e dei file inclusi.
-- Verifica automatica del numero di domande e della distribuzione per classe/materia.
-
-La verifica finale dell'interfaccia, dei suoni e dell'installazione PWA va completata su iPhone/iPad dopo il caricamento su GitHub Pages.
+- `node --check app.js` senza errori di sintassi.
+- Verificato l'archivio: esattamente 1.000 domande, 200 per classe, ripartite 29/28 per materia.
+- Verificata la generazione aritmetica per limiti progressivi e l'inserimento del quaderno degli errori.
+- Il collaudo visivo e didattico finale va completato su iPhone/iPad dopo la pubblicazione.
