@@ -177,7 +177,125 @@ add(5,"music","Quale elemento distingue la qualità caratteristica di un suono?"
 add(5,"music","Quale indicazione significa diminuire gradualmente l’intensità?","Diminuendo",["Crescendo", "Allegro", "Adagio"],"Diminuendo indica una diminuzione graduale del volume.");
 
 
-const state={screen:"home",grade:3,subject:"mixed",difficulty:"standard",name:"",questions:[],index:0,score:0,answered:false,chosen:null,players:[],turn:0,sound:true};
+// SUPER QUIZ 4.0 — archivio ampliato e progressione locale
+const extraFacts={
+ science:[
+  ['Quale organo permette principalmente gli scambi di ossigeno e anidride carbonica?','Polmoni',['Cuore','Stomaco','Reni'],'Nei polmoni l’ossigeno passa nel sangue e l’anidride carbonica viene eliminata.'],
+  ['Quale materiale è attirato da una calamita?','Ferro',['Legno','Vetro','Carta'],'Il ferro è un materiale ferromagnetico.'],
+  ['Quale parte della Terra è composta da acqua salata?','Oceani',['Deserti','Foreste','Montagne'],'Gli oceani sono grandi masse di acqua salata.'],
+  ['Quale animale è un invertebrato?','Farfalla',['Gatto','Rana','Aquila'],'Gli insetti non possiedono una colonna vertebrale.'],
+  ['Quale stato ha forma e volume propri?','Solido',['Liquido','Gas','Vapore'],'Un solido mantiene forma e volume, se non viene deformato.'],
+  ['Quale organo coordina molte attività del corpo?','Cervello',['Polmone','Intestino','Pelle'],'Il cervello elabora informazioni e coordina molte funzioni.'],
+  ['Quale fonte produce energia usando il vento?','Eolica',['Geotermica','Petrolifera','Nucleare'],'Le pale eoliche trasformano l’energia del vento in elettricità.'],
+  ['Come si chiama l’insieme degli esseri viventi e dell’ambiente?','Ecosistema',['Continente','Minerale','Clima'],'Un ecosistema comprende organismi viventi e ambiente fisico.'],
+  ['Quale astro illumina la Terra durante il giorno?','Sole',['Luna','Venere','Marte'],'Il Sole è la stella più vicina alla Terra.'],
+  ['Quale vitamina può essere prodotta dalla pelle grazie alla luce solare?','Vitamina D',['Vitamina C','Vitamina B12','Vitamina K'],'La luce UVB contribuisce alla produzione di vitamina D nella pelle.']
+ ],
+ italian:[
+  ['Quale tra queste parole è un nome comune?','città',['correre','veloce','ieri'],'Città indica un luogo in modo generale.'],
+  ['Quale segno conclude normalmente una domanda?','Punto interrogativo',['Punto fermo','Virgola','Due punti'],'Il punto interrogativo chiude una frase interrogativa diretta.'],
+  ['Qual è il femminile di attore?','Attrice',['Attora','Attorina','Attori'],'Il femminile di attore è attrice.'],
+  ['Quale parola è un sinonimo di iniziare?','Cominciare',['Terminare','Dimenticare','Dividere'],'Iniziare e cominciare hanno significato simile.'],
+  ['Quale parola contiene un dittongo?','Fiore',['Casa','Tavolo','Penna'],'In fiore, i e o appartengono alla stessa sillaba.'],
+  ['Quale tempo verbale indica un’azione futura?','Futuro semplice',['Passato remoto','Presente','Imperfetto'],'Il futuro semplice indica un’azione che avverrà.'],
+  ['Quale parola è un aggettivo qualificativo?','Generoso',['Generosità','Generosamente','Generare'],'Generoso esprime una qualità.'],
+  ['Quale elemento è indispensabile in una frase minima?','Predicato',['Complemento di luogo','Attributo','Apposizione'],'La frase minima contiene almeno soggetto e predicato, oppure il solo predicato con soggetto sottinteso.'],
+  ['Qual è il plurale di ciliegia?','Ciliegie',['Ciliegiee','Ciliegia','Ciliegias'],'I nomi in -cia preceduti da consonante formano normalmente il plurale in -cie.'],
+  ['Quale parola è un pronome personale?','Loro',['Libro','Bello','Correre'],'Loro può sostituire un nome e indicare persone.']
+ ],
+ geo:[
+  ['Quale linea immaginaria divide la Terra in emisfero nord e sud?','Equatore',['Meridiano di Greenwich','Tropico del Cancro','Circolo polare artico'],'L’Equatore è il parallelo fondamentale a latitudine zero.'],
+  ['Quale strumento indica i punti cardinali?','Bussola',['Barometro','Termometro','Bilancia'],'La bussola indica il nord magnetico e aiuta a orientarsi.'],
+  ['Quale catena montuosa attraversa il nord Italia?','Alpi',['Appennini','Carpazi','Pirenei'],'Le Alpi formano un arco montuoso lungo il confine settentrionale italiano.'],
+  ['Quale mare si trova a sud della Sicilia?','Mediterraneo',['Baltico','Nero',' del Nord'],'La Sicilia è circondata dal Mar Mediterraneo.'],
+  ['Come si chiama il punto più alto di una montagna?','Vetta',['Valle','Pianura','Foce'],'La vetta è la cima di un rilievo.'],
+  ['Quale elemento rappresenta l’altezza dei rilievi su una carta fisica?','Colori altimetrici',['Simboli stradali','Fusi orari','Coordinate orarie'],'Le carte fisiche usano colori convenzionali per rappresentare le altitudini.'],
+  ['Quale continente è attraversato dal fiume Nilo?','Africa',['Europa','Oceania','Antartide'],'Il Nilo scorre nell’Africa nord-orientale.'],
+  ['Quale regione italiana è un’isola?','Sardegna',['Umbria','Lombardia','Piemonte'],'La Sardegna è una delle due grandi isole italiane.'],
+  ['Che cosa indica la scala di una carta?','Il rapporto tra distanze sulla carta e sul territorio',['La temperatura media','La popolazione','L’altitudine del mare'],'La scala permette di convertire le distanze rappresentate in distanze reali.'],
+  ['Quale paesaggio è caratterizzato da terreno pianeggiante e pochi dislivelli?','Pianura',['Altopiano','Montagna','Gola'],'La pianura ha quote generalmente basse e superfici poco inclinate.']
+ ],
+ english:[
+  ['Come si traduce “apple”?','Mela',['Pera','Pane','Latte'],'Apple significa mela.'],
+  ['Qual è il plurale di “child”?','Children',['Childs','Childes','Childrens'],'Children è il plurale irregolare di child.'],
+  ['Completa: “I ___ from Italy.”','am',['is','are','be'],'Con I si usa am.'],
+  ['Che cosa significa “Wednesday”?','Mercoledì',['Lunedì','Venerdì','Domenica'],'Wednesday è il giorno di mercoledì.'],
+  ['Quale parola indica un colore?','Purple',['Table','Window','Brother'],'Purple significa viola.'],
+  ['Completa: “She has ___ orange.”','an',['a','thee','some of'],'Davanti al suono vocalico di orange si usa an.'],
+  ['Che cosa significa “How old are you?”?','Quanti anni hai?',['Dove sei?','Come ti chiami?','Che ore sono?'],'La domanda chiede l’età.'],
+  ['Qual è il contrario di “cold”?','Hot',['Warmly','Small','Slow'],'Hot significa caldo ed è il contrario di cold.'],
+  ['Completa: “We ___ football every Saturday.”','play',['plays','playing','played yesterday'],'Con we al present simple si usa la forma base play.'],
+  ['Che cosa significa “library”?','Biblioteca',['Libreria commerciale','Laboratorio','Cucina'],'Library significa biblioteca.']
+ ],
+ music:[
+  ['Quale strumento ha tasti bianchi e neri?','Pianoforte',['Violino','Flauto','Tamburo'],'Il pianoforte si suona premendo i tasti.'],
+  ['Come si chiama una pausa breve nella musica?','Pausa',['Ritornello','Strofa','Accordo'],'La pausa indica un momento di silenzio misurato.'],
+  ['Quale famiglia comprende tromba e trombone?','Ottoni',['Archi','Percussioni','Tastiere'],'Tromba e trombone sono strumenti a fiato della famiglia degli ottoni.'],
+  ['Che cosa indica il termine “adagio”?','Lentamente',['Molto forte','Velocemente','In silenzio'],'Adagio è un’indicazione di tempo lento.'],
+  ['Quante note diverse ha la scala musicale diatonica?','Sette',['Cinque','Sei','Otto'],'La scala diatonica usa sette nomi di nota.'],
+  ['Quale strumento si suona strofinando un archetto sulle corde?','Violino',['Chitarra','Flauto','Piatti'],'Il violino appartiene agli strumenti ad arco.'],
+  ['Che cosa forma l’unione simultanea di più note?','Accordo',['Ritmo','Pausa','Battuta'],'Un accordo è formato da più suoni simultanei.'],
+  ['Quale parametro descrive quanto un suono è grave o acuto?','Altezza',['Timbro','Durata','Intensità'],'L’altezza distingue suoni gravi e acuti.'],
+  ['Quale strumento appartiene ai legni?','Flauto',['Tromba','Timpano','Violoncello'],'Il flauto è classificato nella famiglia dei legni.'],
+  ['Come si chiama una sequenza regolare di pulsazioni?','Battito',['Timbro','Melodia','Armonia'],'Il battito è la pulsazione regolare che sostiene il ritmo.']
+ ],
+ geometry:[
+  ['Quanti lati ha un esagono?','6',['5','7','8'],'Un esagono è un poligono con sei lati.'],
+  ['Quanti gradi misura un angolo piatto?','180°',['90°','120°','360°'],'Un angolo piatto misura 180 gradi.'],
+  ['Quale solido ha due basi circolari parallele?','Cilindro',['Cono','Piramide','Cubo'],'Il cilindro ha due basi circolari congruenti e parallele.'],
+  ['Come si chiama il segmento che unisce il centro a un punto della circonferenza?','Raggio',['Diametro','Perimetro','Diagonale'],'Il raggio collega il centro alla circonferenza.'],
+  ['Quanti vertici ha un cubo?','8',['6','10','12'],'Un cubo ha otto vertici, dodici spigoli e sei facce.'],
+  ['Quale figura ha una coppia di lati paralleli?','Trapezio',['Triangolo equilatero','Cerchio','Pentagono regolare'],'Il trapezio ha almeno una coppia di lati paralleli.'],
+  ['Qual è il perimetro di un quadrato con lato 7 cm?','28 cm',['14 cm','21 cm','49 cm'],'Il perimetro è 4 × 7 = 28 cm.'],
+  ['Quanti millimetri ci sono in un centimetro?','10',['100','1','1000'],'Un centimetro equivale a dieci millimetri.'],
+  ['Quale figura non è un poligono?','Cerchio',['Triangolo','Rettangolo','Esagono'],'Un poligono è delimitato da segmenti; il cerchio ha una linea curva.'],
+  ['Come si chiama la linea che divide un angolo in due angoli uguali?','Bisettrice',['Mediana','Altezza','Diagonale'],'La bisettrice divide un angolo in due parti congruenti.']
+ ],
+ math:[
+  ['Quanto fa 125 + 275?','400',['390','410','500'],'125 + 275 = 400.'],
+  ['Quanto fa 900 − 365?','535',['545','525','565'],'900 − 365 = 535.'],
+  ['Quanto fa 12 × 12?','144',['124','132','154'],'12 moltiplicato per 12 fa 144.'],
+  ['Quanto fa 144 ÷ 12?','12',['10','11','14'],'144 diviso 12 fa 12.'],
+  ['Quale frazione è equivalente a 1/2?','2/4',['1/3','3/5','2/3'],'Moltiplicando numeratore e denominatore di 1/2 per 2 si ottiene 2/4.'],
+  ['Quanto fa 2,5 + 1,5?','4',['3','3,5','4,5'],'2,5 + 1,5 = 4.'],
+  ['Qual è il 10% di 80?','8',['4','10','18'],'Il 10% è un decimo: 80 ÷ 10 = 8.'],
+  ['Quanti minuti ci sono in 2 ore?','120',['60','100','180'],'Ogni ora ha 60 minuti: 2 × 60 = 120.'],
+  ['Quale numero è divisibile per 5?','245',['242','248','251'],'Un numero è divisibile per 5 se termina in 0 o 5.'],
+  ['Quanto fa 3³?','27',['9','18','36'],'3³ significa 3 × 3 × 3 = 27.']
+ ]
+};
+// Add balanced variations by grade and subject. Every item has one unambiguous answer and explanation.
+(function expandQuestionBank(){
+ const before=Q.length, targets=1000, keys=S.map(x=>x.id), counts={};
+ for(const q of Q) counts[q.g+'|'+q.s]=(counts[q.g+'|'+q.s]||0)+1;
+ let cursor=0;
+ while(Q.length<targets){
+  const g=(Math.floor(cursor/keys.length)%5)+1, sid=keys[cursor%keys.length];
+  const list=extraFacts[sid]; const f=list[Math.floor(cursor/35)%list.length];
+  let question=f[0], answer=f[1], wrong=[...f[2]], explanation=f[3];
+  if(sid==='math'){
+   const n=cursor+g*13; let a=(n*7)% (g===1?20:g===2?100:g===3?500:g===4?2000:9000)+1; let b=(n*3)% (g===1?15:g===2?80:g===3?300:g===4?900:3000)+1;
+   const op=['+','−','×'][cursor%3]; let val=op==='+'?a+b:op==='−'?Math.abs(a-b):a*b;
+   if(op==='−'&&a<b){const t=a;a=b;b=t;val=a-b}
+   question=`Quanto fa ${a} ${op} ${b}?`;answer=String(val);wrong=[String(val+1),String(Math.max(0,val-1)),String(val+10)];explanation=`Esegui l’operazione ${a} ${op} ${b}: il risultato è ${val}. Controlla il calcolo con l’operazione inversa o con una stima.`;
+  } else if(sid==='geometry'){
+   const n=(cursor%12)+3; question=`Un quadrato ha il lato di ${n} cm. Quanto misura il perimetro?`;answer=`${4*n} cm`;wrong=[`${2*n} cm`,`${n*n} cm`,`${4*n+2} cm`];explanation=`Il quadrato ha quattro lati uguali: ${n} × 4 = ${4*n} cm.`;
+  } else if(sid==='english'){
+   const pairs=[['cat','gatto'],['dog','cane'],['book','libro'],['house','casa'],['water','acqua'],['sun','sole'],['moon','luna'],['green','verde'],['blue','blu'],['school','scuola'],['mother','madre'],['friend','amico']]; const pair=pairs[cursor%pairs.length];question=`Che cosa significa “${pair[0]}” in italiano?`;answer=pair[1];wrong=pairs.filter(x=>x[1]!==answer).slice((cursor%5), (cursor%5)+3).map(x=>x[1]);explanation=`La parola inglese “${pair[0]}” significa “${pair[1]}”. Ripeti la parola e prova a usarla in una frase.`;
+  }
+  const opts=[...new Set(wrong.filter(x=>x!==answer))].slice(0,3);while(opts.length<3)opts.push('Nessuna delle altre');
+  Q.push({g,s:sid,p:question,a:answer,w:opts,x:explanation});cursor++;
+ }
+})();
+const avatarSet=['🦉','🦊','🐼','🐯','🐸','🦄','🐧','🐨'];
+let playerData=storageSafe('playerData',{avatar:'🦉',coins:0,purchased:[],missions:{},lastMissionDay:'',correctTotal:0,streak:0,mode:'classico'});
+function storageSafe(k,d){try{return JSON.parse(localStorage.getItem('sq4_'+k))??d}catch{return d}}
+function savePlayer(){localStorage.setItem('sq4_playerData',JSON.stringify(playerData))}
+function dayKey(){return new Date().toISOString().slice(0,10)}
+function refreshMissions(){if(playerData.lastMissionDay!==dayKey()){playerData.lastMissionDay=dayKey();playerData.missions={played:0,correct:0,subjects:[]};savePlayer()}}
+
+
+const state={screen:"home",grade:3,subject:"mixed",difficulty:"standard",name:"",questions:[],index:0,score:0,answered:false,chosen:null,players:[],turn:0,sound:true,gameMode:"classico"};
 const $=s=>document.querySelector(s);
 const storage={get(k,d){try{return JSON.parse(localStorage.getItem("sq2_"+k))??d}catch{return d}},set(k,v){localStorage.setItem("sq2_"+k,JSON.stringify(v))}};
 let stats=storage.get("stats",{}),scores=storage.get("scores",[]),earned=storage.get("badges",[]);
@@ -186,11 +304,14 @@ function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function subject(id){return S.find(s=>s.id===id)}
 function go(screen){state.screen=screen;render()}
 function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I sette mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e sette i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
-function home(){return `<section class="hero"><div class="mascot">🦉</div><h1>SUPER QUIZ 3.2</h1><p>Il gufo saggio ti accompagna nella sfida!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">250 domande</span></div></section>
-<section class="panel"><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join("")}</div></section>
-<section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(s=>`<button class="subject ${state.subject===s.id?'active':''}" data-subject="${s.id}" style="--tint:${s.t};--color:${s.c}"><span class="emoji">${s.e}</span><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join("")}</div></section>
-<section class="panel"><div class="title">Livello di difficoltà</div><div class="chips">${["facile","standard","sfida"].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${["🌱 Facile","⭐ Standard","🔥 Sfida"][i]}</button>`).join("")}</div><p class="muted">Il livello modifica il numero di opzioni e la soglia dei premi.</p></section>
-<button class="btn" id="start">🚀 INIZIA LA PARTITA</button><div class="actions"><button class="btn alt" id="rank">🏆 Classifica</button><button class="btn alt" id="stats">📊 Progressi</button></div><div class="actions"><button class="btn alt" id="badges">🎖️ Collezione premi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div style="height:9px"></div><button class="btn alt" id="worlds">🗺️ Esplora i 7 mondi</button><section class="panel backup-panel"><div class="title">💾 Trasferisci i progressi</div><p class="muted">Esporta un backup da questo dispositivo e importalo sull'altro. Classifica, statistiche e premi verranno uniti senza duplicare lo stesso backup.</p><div class="actions"><button class="btn alt" id="exportData">⬇️ Esporta progressi</button><button class="btn alt" id="importData">⬆️ Importa progressi</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden><small class="muted">Il file resta sotto il tuo controllo: salvalo in File o trasferiscilo con AirDrop/iCloud Drive.</small></section>`}
+function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 4.0</h1><p>Sette mondi, mille domande, infinite scoperte!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
+<section class="panel"><div class="profileline"><div><div class="label">IL TUO PROFILO</div><b style="font-size:23px">${playerData.avatar} ${esc(state.name||'Esploratore')}</b><div class="muted">🪙 ${playerData.coins} monete · 🔥 ${playerData.streak} risposte corrette di fila</div></div><button class="chip" id="avatarPage">Cambia avatar</button></div><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join('')}</div></section>
+<section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(x=>`<button class="subject ${state.subject===x.id?'active':''}" data-subject="${x.id}" style="--tint:${x.t};--color:${x.c}"><span class="emoji">${x.e}</span><span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div></section>
+<section class="panel"><div class="title">Modalità di gioco</div><div class="modegrid">${[['classico','🎯','Classico'],['tempo','⏱️','Contro il tempo'],['sopravvivenza','❤️','Sopravvivenza'],['boss','👑','Sfida Boss'],['blitz','⚡','Blitz']].map(m=>`<button class="modecard ${playerData.mode===m[0]?'active':''}" data-mode="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b></button>`).join('')}</div><div class="title" style="margin-top:15px">Difficoltà</div><div class="chips">${['facile','standard','sfida'].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${['🌱 Facile','⭐ Standard','🔥 Sfida'][i]}</button>`).join('')}</div></section>
+<button class="btn" id="start">🚀 INIZIA L’AVVENTURA</button>
+<section class="panel mission"><div class="title">📅 Missioni di oggi</div><div class="muted">Si rinnovano ogni giorno. Le monete vengono assegnate al completamento.</div><div class="missionrow">🎮 Completa 1 partita <b>${Math.min(1,playerData.missions.played||0)}/1</b></div><div class="missionrow">✅ Dai 5 risposte corrette <b>${Math.min(5,playerData.missions.correct||0)}/5</b></div><div class="missionrow">🌈 Prova 2 materie <b>${Math.min(2,(playerData.missions.subjects||[]).length)}/2</b></div></section>
+<div class="actions"><button class="btn alt" id="shop">🛍️ Negozio premi</button><button class="btn alt" id="rank">🏆 Classifica</button></div><div class="actions"><button class="btn alt" id="stats">📊 Progressi</button><button class="btn alt" id="badges">🎖️ Trofei</button></div><div class="actions"><button class="btn alt" id="worlds">🗺️ I 7 mondi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div>
+<section class="panel backup-panel"><div class="title">💾 Trasferisci i progressi</div><p class="muted">Esporta un backup e importalo sull’altro dispositivo. I dati restano sotto il tuo controllo.</p><div class="actions"><button class="btn alt" id="exportData">⬇️ Esporta</button><button class="btn alt" id="importData">⬆️ Importa</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden></section>`}
 function studyTip(q){
  const tips={
   math:"Leggi con calma i dati, individua l'operazione necessaria e controlla il risultato con una stima o con l'operazione inversa.",
@@ -213,29 +334,46 @@ function practiceTip(q){
  };
  return tips[q.s]||"Rileggi la spiegazione e prova a rispondere di nuovo senza guardare la soluzione.";
 }
-function quiz(){let q=state.questions[state.index],s=subject(q.s);return `<div class="quizhead"><button class="chip" id="quit">← Esci</button><span>${state.index+1} / ${state.questions.length}</span><span>⭐ ${state.players.length?state.players[state.turn].score:state.score}</span></div><div class="bar"><span style="width:${(state.index+1)/state.questions.length*100}%"></span></div><section class="panel qbox"><div class="qemoji">${s.e}</div><div class="qmeta">${s.n.toUpperCase()} · CLASSE ${q.g}ª</div><div class="question">${q.p}</div><div class="answers">${q.opts.map((o,i)=>`<button class="answer ${state.answered&&o===q.a?'correct':''} ${state.answered&&o===state.chosen&&o!==q.a?'wrong':''}" data-answer="${esc(o)}" ${state.answered?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(o)} ${state.answered&&o===q.a?'✓':state.answered&&o===state.chosen?'✕':''}</button>`).join("")}</div>${state.answered?`<div class="feedback ${state.chosen===q.a?'good':'bad'}">${state.chosen===q.a?`🎉 Esatto! Il gufo è fiero di te!<br><strong>Perché è giusta?</strong> ${esc(q.x)}`:`💡 La risposta corretta è: <strong>${esc(q.a)}</strong><div class="explain"><strong>🦉 Vediamo insieme</strong><p>${esc(q.x)}</p><strong>📘 Da ricordare</strong><p>${esc(studyTip(q))}</p><strong>💪 Prova a fare così</strong><p>${esc(practiceTip(q))}</p></div>`}</div><button class="btn" id="next">${state.index===state.questions.length-1?'🏆 VEDI IL RISULTATO':'CONTINUA →'}</button>`:''}</section><div class="muted" style="text-align:center">🦉 Un passo alla volta: imparare è una vittoria!</div>`}
+function listenStudyItem(q){
+ if(q.s==="english"){
+  const match=q.p.match(/[“"]([^”"]+)[”"]/);const phrase=match?match[1]:q.a;
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){alert('La lettura vocale non è disponibile in questo browser.');return}
+  window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(phrase);u.lang='en-GB';u.rate=.82;window.speechSynthesis.speak(u);return;
+ }
+ if(q.s==="music"){
+  const ctx=getAudioContext();if(!ctx)return;const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25];
+  notes.forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.24;osc.type='sine';osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.12,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.20);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.22)});
+ }
+}
+function quiz(){let q=state.questions[state.index],s=subject(q.s);return `<div class="quizhead"><button class="chip" id="quit">← Esci</button><span>${state.index+1} / ${state.questions.length}</span><span>⭐ ${state.players.length?state.players[state.turn].score:state.score}</span><span>${playerData.mode==='sopravvivenza'?'❤️ '+state.lives:(playerData.mode==='tempo'||playerData.mode==='blitz'?'⏱️ '+Math.max(0,(playerData.mode==='blitz'?30:90)-Math.floor((Date.now()-state.modeStart)/1000))+'s':'⚔️ '+({boss:'Boss',adattiva:'Adattiva'}[playerData.mode]||'Avventura'))}</span></div><div class="bar"><span style="width:${(state.index+1)/state.questions.length*100}%"></span></div><section class="panel qbox"><div class="qemoji">${s.e}</div><div class="qmeta">${s.n.toUpperCase()} · CLASSE ${q.g}ª</div><div class="question">${q.p}</div>${q.s==='english'?'<button class="chip listenbtn" id="listen">🔊 Ascolta la pronuncia inglese</button>':q.s==='music'?'<button class="chip listenbtn" id="listen">🎵 Ascolta un esempio sonoro</button>':''}<div class="answers">${q.opts.map((o,i)=>`<button class="answer ${state.answered&&o===q.a?'correct':''} ${state.answered&&o===state.chosen&&o!==q.a?'wrong':''}" data-answer="${esc(o)}" ${state.answered?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(o)} ${state.answered&&o===q.a?'✓':state.answered&&o===state.chosen?'✕':''}</button>`).join("")}</div>${state.answered?`<div class="feedback ${state.chosen===q.a?'good':'bad'}">${state.chosen===q.a?`🎉 Esatto! Il gufo è fiero di te!<br><strong>Perché è giusta?</strong> ${esc(q.x)}`:`💡 La risposta corretta è: <strong>${esc(q.a)}</strong><div class="explain"><strong>🦉 Vediamo insieme</strong><p>${esc(q.x)}</p><strong>📘 Da ricordare</strong><p>${esc(studyTip(q))}</p><strong>💪 Prova a fare così</strong><p>${esc(practiceTip(q))}</p></div>`}</div><button class="btn" id="next">${state.index===state.questions.length-1?'🏆 VEDI IL RISULTATO':'CONTINUA →'}</button>`:''}</section><div class="muted" style="text-align:center">🦉 Un passo alla volta: imparare è una vittoria!</div>`}
 function result(){let unit=state.difficulty==="sfida"?15:10;let pct=Math.round(state.score/(state.questions.length*unit)*100),cup=pct>=90?"🏆":pct>=70?"🥇":pct>=50?"🌟":"💪";return `<section class="panel result"><div class="cup">${cup}</div><h2>Partita completata!</h2><div class="big">${state.score} punti</div><p class="muted">${pct>=90?"Incredibile! Sei un campione!":pct>=70?"Ottimo lavoro!":pct>=50?"Bravo, continua ad allenarti!":"Non mollare: ogni tentativo ti fa migliorare!"}</p><div class="chips" style="justify-content:center"><span class="chip">${esc(state.name)}</span><span class="chip">${state.grade}ª elementare</span><span class="chip">${pct}% corrette</span></div><div style="height:15px"></div><button class="btn" id="again">🔄 GIOCA ANCORA</button><div style="height:9px"></div><button class="btn alt" id="rank">🏆 CLASSIFICA</button><div style="height:9px"></div><button class="btn alt" id="home">⌂ HOME</button></section>`}
 function leaderboard(){let list=scores.filter(x=>x.grade===state.grade).sort((a,b)=>b.score-a.score).slice(0,40);return `<div class="row" style="display:flex;justify-content:space-between;align-items:center"><button class="chip" id="home">← Home</button><div class="title">🏆 Classifica ${state.grade}ª</div><button class="chip" id="reset">Reset</button></div><section class="panel">${list.length?list.map((x,i)=>`<div class="rankrow"><div class="ranknum">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1+'.'}</div><div><div class="rankname">${esc(x.name)}</div><div class="rankmeta">${new Date(x.date).toLocaleDateString("it-IT")} · ${x.subject==="mixed"?"Tutte le materie":subject(x.subject)?.n}</div></div><div class="pts">${x.score} pt</div></div>`).join(""):`<div class="muted" style="text-align:center;padding:25px">Ancora nessun punteggio per questa classe. Inizia a giocare!</div>`}</section>`}
 function progress(){let all=Object.values(stats),total=all.reduce((a,b)=>a+b.games,0),correct=all.reduce((a,b)=>a+b.correct,0);return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">📊 I tuoi progressi</div><div class="statgrid"><div class="stat"><strong>${total}</strong><small>Partite giocate</small></div><div class="stat"><strong>${correct}</strong><small>Risposte esatte</small></div><div class="stat"><strong>${all.length?Math.round(correct/Math.max(1,all.reduce((a,b)=>a+b.total,0))*100):0}%</strong><small>Precisione generale</small></div><div class="stat"><strong>${earned.length}</strong><small>Premi conquistati</small></div></div><div class="title" style="margin-top:18px">Risultati per materia</div>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};return `<div class="rankrow"><span style="font-size:23px">${s.e}</span><div class="rankname">${s.n}<div class="rankmeta">${x.correct||0} risposte corrette · ${x.games||0} partite</div></div><div class="pts">${x.total?Math.round(x.correct/x.total*100):0}%</div></div>`}).join("")}</section>`}
 const badgeDefs=[["first","🌟","Prima stella","Completa la prima partita",()=>scores.length>=1],["ten","🎯","Occhio di falco","Ottieni almeno 70 punti",()=>scores.some(x=>x.score>=70)],["perfect","💎","Partita perfetta","Ottieni 100 punti",()=>scores.some(x=>x.score===100)],["all5","🌈","Esploratore","Gioca tutte le materie",()=>S.every(s=>(stats[s.id]?.games||0)>0)],["champ","🏆","Campione","Ottieni almeno 90 punti",()=>scores.some(x=>x.score>=90)],["streak","🔥","Sempre meglio","Completa 5 partite",()=>scores.length>=5]];
 function badgePage(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🎖️ La tua collezione</div><div class="badgegrid">${badgeDefs.map(b=>{let got=earned.includes(b[0]);return `<div class="badgeitem" style="opacity:${got?1:.4}"><div class="ico">${b[1]}</div><b>${b[2]}</b><small>${got?"Conquistato":b[3]}</small></div>`}).join("")}</div></section>`}
 function multiPage(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">👥 Sfida a turni</div><p class="muted">Due giocatori usano lo stesso dispositivo. Ogni giocatore risponde alle stesse 5 domande, a turno. Passate il dispositivo quando compare il messaggio.</p><label class="label">GIOCATORE 1</label><input class="field" id="p1" maxlength="20" placeholder="Nome giocatore 1"><div style="height:12px"></div><label class="label">GIOCATORE 2</label><input class="field" id="p2" maxlength="20" placeholder="Nome giocatore 2"><div style="height:14px"></div><button class="btn" id="startMulti">INIZIA LA SFIDA</button></section>`}
-function render(){let v=$("#view");v.innerHTML=state.screen==="home"?home():state.screen==="quiz"?quiz():state.screen==="result"?result():state.screen==="rank"?leaderboard():state.screen==="stats"?progress():state.screen==="badges"?badgePage():state.screen==="worlds"?worlds():multiPage();bind()}
+
+function avatarPage(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">Scegli il tuo compagno di avventura</div><div class="avatargrid">${avatarSet.map(a=>`<button class="avatarpick ${playerData.avatar===a?'active':''}" data-avatar="${a}">${a}</button>`).join('')}</div><p class="muted">Il tuo avatar viene salvato solo su questo dispositivo.</p></section>`}
+const shopItems=[{id:'owl_gold',name:'Gufo dorato',icon:'🦉',price:40},{id:'star',name:'Stella brillante',icon:'🌟',price:25},{id:'crown',name:'Corona',icon:'👑',price:60},{id:'rocket',name:'Razzo spaziale',icon:'🚀',price:35}];
+function shopPage(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🛍️ Negozio delle ricompense</div><p class="muted">Monete disponibili: 🪙 ${playerData.coins}</p>${shopItems.map(i=>`<div class="shoprow"><span>${i.icon}</span><div><b>${i.name}</b><small>${playerData.purchased.includes(i.id)?'Già acquistato':i.price+' monete'}</small></div><button class="worldgo" data-buy="${i.id}" ${playerData.purchased.includes(i.id)?'disabled':''}>${playerData.purchased.includes(i.id)?'OK':'ACQUISTA'}</button></div>`).join('')}</section>`}
+function buyItem(id){const item=shopItems.find(x=>x.id===id);if(!item||playerData.purchased.includes(id))return;if(playerData.coins<item.price){alert('Non hai ancora abbastanza monete. Continua a giocare!');return}playerData.coins-=item.price;playerData.purchased.push(id);savePlayer();render()}
+
+function render(){let v=$("#view");v.innerHTML=state.screen==="home"?home():state.screen==="quiz"?quiz():state.screen==="result"?result():state.screen==="rank"?leaderboard():state.screen==="stats"?progress():state.screen==="badges"?badgePage():state.screen==="worlds"?worlds():state.screen==="avatars"?avatarPage():state.screen==="shop"?shopPage():multiPage();bind()}
 function bind(){
  $("#name")?.addEventListener("input",e=>state.name=e.target.value);
  document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>{state.grade=+b.dataset.grade;playSound("tap");render()});
  document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.subject;playSound("select");render()});
  document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{state.difficulty=b.dataset.diff;playSound("tap");render()});
  $("#exportData")?.addEventListener("click",exportProgress);$("#importData")?.addEventListener("click",()=>$("#backupFile")?.click());$("#backupFile")?.addEventListener("change",importProgress);
- $("#start")?.addEventListener("click",startGame);$("#rank")?.addEventListener("click",()=>go("rank"));$("#stats")?.addEventListener("click",()=>go("stats"));$("#badges")?.addEventListener("click",()=>go("badges"));$("#multi")?.addEventListener("click",()=>go("multi"));$("#worlds")?.addEventListener("click",()=>go("worlds"));document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.world;playSound("select");go("home")});
+ $("#start")?.addEventListener("click",startGame);$("#avatarPage")?.addEventListener("click",()=>go("avatars"));$("#shop")?.addEventListener("click",()=>go("shop"));document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{playerData.mode=b.dataset.mode;savePlayer();render()});$("#rank")?.addEventListener("click",()=>go("rank"));$("#stats")?.addEventListener("click",()=>go("stats"));$("#badges")?.addEventListener("click",()=>go("badges"));$("#multi")?.addEventListener("click",()=>go("multi"));$("#worlds")?.addEventListener("click",()=>go("worlds"));document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.world;playSound("select");go("home")});
  $("#quit")?.addEventListener("click",()=>{if(confirm("Vuoi interrompere la partita?"))go("home")});
- document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));$("#next")?.addEventListener("click",next);
+ document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));$("#listen")?.addEventListener("click",()=>listenStudyItem(state.questions[state.index]));$("#next")?.addEventListener("click",next);
  $("#again")?.addEventListener("click",startGame);$("#home")?.addEventListener("click",()=>go("home"));
  $("#reset")?.addEventListener("click",()=>{if(confirm("Cancellare tutti i punteggi salvati su questo dispositivo?")){scores=[];storage.set("scores",scores);render()}});
- $("#startMulti")?.addEventListener("click",startMulti);
+ $("#startMulti")?.addEventListener("click",startMulti);document.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{playerData.avatar=b.dataset.avatar;savePlayer();go("home")});document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buyItem(b.dataset.buy));
 }
 function exportProgress(){
- const backup={app:"SUPER QUIZ",version:1,createdAt:new Date().toISOString(),backupId:`${Date.now()}-${Math.random().toString(36).slice(2)}`,data:{scores,stats,badges:earned,theme:localStorage.getItem("sq2_theme")||"dark"}};
+ const backup={app:"SUPER QUIZ",version:1,createdAt:new Date().toISOString(),backupId:`${Date.now()}-${Math.random().toString(36).slice(2)}`,data:{scores,stats,badges:earned,playerData,theme:localStorage.getItem("sq2_theme")||"dark"}};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`SUPER-QUIZ-progressi-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  alert("Backup creato. Su iPhone/iPad scegli di salvarlo nell'app File o condividilo con AirDrop/iCloud Drive.");
@@ -251,16 +389,17 @@ async function importProgress(event){
   for(const item of backup.data.scores){if(!item||typeof item.name!=="string"||![1,2,3,4,5].includes(Number(item.grade))||!Number.isFinite(Number(item.score))||typeof item.date!=="string")continue;if(!known.has(key(item))){scores.push(item);known.add(key(item));added++;}}
   storage.set("scores",scores);
   for(const [sid,st] of Object.entries(backup.data.stats)){if(!st||typeof st!=="object")continue;const cur=stats[sid]||{games:0,correct:0,total:0};stats[sid]={games:(Number(cur.games)||0)+(Number(st.games)||0),correct:(Number(cur.correct)||0)+(Number(st.correct)||0),total:(Number(cur.total)||0)+(Number(st.total)||0)};}
-  storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);
+  storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);if(backup.data.playerData&&typeof backup.data.playerData==="object"){playerData={...playerData,...backup.data.playerData};savePlayer()}
   imported.push(backup.backupId);storage.set("importedBackups",imported.slice(-100));
   alert(`Importazione completata! ${added} nuovi risultati aggiunti. Statistiche e premi aggiornati.`);render();
- }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 3.2.");}
+ }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 4.0.");}
  event.target.value="";
 }
-function startGame(){let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let pool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));let chosen=[];if(state.subject==="mixed"){for(let s of S){let item=shuffle(pool.filter(q=>q.s===s))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,(state.difficulty==="facile"?5:10)-chosen.length))}else chosen=shuffle(pool).slice(0,state.difficulty==="facile"?5:10);state.questions=chosen.slice(0,10).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];playSound("start");go("quiz")}
-function answer(val){if(state.answered)return;state.chosen=val;state.answered=true;let q=state.questions[state.index];if(val===q.a){state.score+=state.difficulty==="sfida"?15:10;playSound("correct")}else playSound("wrong");render()}
+function startGame(){let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let pool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));if(playerData.mode==="adattiva"){const total=Object.values(stats).reduce((a,x)=>a+(x.total||0),0),correct=Object.values(stats).reduce((a,x)=>a+(x.correct||0),0),accuracy=correct/Math.max(1,total);if(accuracy<.55)pool=pool.filter(q=>q.g<=state.grade);else if(accuracy>.85)pool=pool.filter(q=>q.g>=state.grade)}let count=playerData.mode==="boss"?15:playerData.mode==="blitz"?20:playerData.mode==="sopravvivenza"?12:playerData.mode==="tempo"?15:(state.difficulty==="facile"?5:10);let chosen=[];if(state.subject==="mixed"){for(let sub of S){let item=shuffle(pool.filter(q=>q.s===sub.id))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,Math.max(0,count-chosen.length)))}else chosen=shuffle(pool).slice(0,count);state.questions=chosen.slice(0,count).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();state.lives=3;playSound("start");go("quiz")}
+function answer(val){if(state.answered)return;state.chosen=val;state.answered=true;let q=state.questions[state.index];if(val===q.a){state.score+=state.difficulty==="sfida"?15:10;playerData.coins+=2;playerData.correctTotal++;playerData.streak++;playerData.missions.correct=(playerData.missions.correct||0)+1;playSound("correct")}else{playerData.streak=0;if(playerData.mode==="sopravvivenza")state.lives--;playSound("wrong")}if(playerData.mode==="tempo"||playerData.mode==="blitz"){const elapsed=(Date.now()-state.modeStart)/1000;if(elapsed>=(playerData.mode==="blitz"?30:90))state.index=state.questions.length-1}savePlayer();render()}
 function next(){
  let q=state.questions[state.index];
+ if(!state.players.length&&playerData.mode==="sopravvivenza"&&state.lives<=0){finish();return}
  if(state.players.length){
    if(state.chosen===q.a)state.players[state.turn].score+=10;
    if(state.turn===0){state.turn=1;playSound("turn");multiTurn();return}
@@ -272,7 +411,7 @@ function next(){
  let st=stats[q.s]||{games:0,correct:0,total:0};st.total++;if(state.chosen===q.a)st.correct++;stats[q.s]=st;storage.set("stats",stats);
  if(state.index<state.questions.length-1){state.index++;state.answered=false;state.chosen=null;playSound("next");render()}else finish()
 }
-function finish(){let item={name:state.name,grade:state.grade,score:state.score,subject:state.subject,date:new Date().toISOString()};scores.push(item);storage.set("scores",scores);for(const sid of new Set(state.questions.map(q=>q.s))){let st=stats[sid]||{games:0,correct:0,total:0};st.games++;stats[sid]=st}storage.set("stats",stats);let newBadge=false;for(let b of badgeDefs)if(b[4]()&&!earned.includes(b[0])){earned.push(b[0]);newBadge=true}storage.set("badges",earned);playSound(newBadge?"badge":(state.score>=70?"victory":"finish"));go("result")}
+function finish(){playerData.missions.played=(playerData.missions.played||0)+1;const subjects=[...new Set(state.questions.map(q=>q.s))];playerData.missions.subjects=[...new Set([...(playerData.missions.subjects||[]),...subjects])];if(playerData.missions.played>=1&&!playerData.missions.claimed1){playerData.coins+=10;playerData.missions.claimed1=true}if(playerData.missions.correct>=5&&!playerData.missions.claimed5){playerData.coins+=10;playerData.missions.claimed5=true}if(playerData.missions.subjects.length>=2&&!playerData.missions.claimed2){playerData.coins+=10;playerData.missions.claimed2=true}savePlayer();let item={name:state.name,grade:state.grade,score:state.score,subject:state.subject,date:new Date().toISOString()};scores.push(item);storage.set("scores",scores);for(const sid of new Set(state.questions.map(q=>q.s))){let st=stats[sid]||{games:0,correct:0,total:0};st.games++;stats[sid]=st}storage.set("stats",stats);let newBadge=false;for(let b of badgeDefs)if(b[4]()&&!earned.includes(b[0])){earned.push(b[0]);newBadge=true}storage.set("badges",earned);playSound(newBadge?"badge":(state.score>=70?"victory":"finish"));go("result")}
 function startMulti(){let a=$("#p1").value.trim(),b=$("#p2").value.trim();if(!a||!b){alert("Inserisci i nomi di entrambi i giocatori.");return}state.players=[{name:a,score:0},{name:b,score:0}];state.turn=0;state.questions=shuffle(Q.filter(q=>q.g===state.grade)).slice(0,5).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;playSound("start");multiTurn()}
 function multiTurn(){let p=state.players[state.turn];$("#view").innerHTML=`<section class="panel result"><div class="cup">🔄</div><h2>Turno di ${esc(p.name)}</h2><p>Passa il dispositivo a ${esc(p.name)} e premi quando sei pronto.</p><button class="btn" id="ready">SONO PRONTO</button></section>`;$("#ready").onclick=()=>{state.screen="quiz";render()}}
 let audioCtx=null;

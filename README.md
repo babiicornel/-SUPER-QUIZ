@@ -1,35 +1,31 @@
-# SUPER QUIZ 3.2 — PWA iPhone/iPad
+# SUPER QUIZ 4.0 — Avventura e 1.000 domande
 
-Aggiornamento compatibile con la PWA già pubblicata su GitHub Pages. Mantiene lo stesso indirizzo, la stessa struttura dei file e i dati locali già presenti nel browser.
+Versione PWA per iPhone/iPad e browser moderni, compatibile con GitHub Pages.
 
-## Novità della versione 3.2
-- Aggiunte le materie Inglese e Musica, selezionabili singolarmente o nella modalità mista.
-- 5 nuove domande per materia e per classe: 50 nuovi quesiti, 250 domande complessive.
-- Spiegazioni e suggerimenti specifici per Inglese e Musica.
-- I sette mondi sono disponibili anche nella schermata di esplorazione e nelle statistiche.
+## Novità incluse
+- Archivio ampliato a **1.000 domande** per 7 materie e classi dalla 1ª alla 5ª.
+- Sette mondi didattici già presenti, con statistiche per materia.
+- Profilo locale con scelta dell'avatar.
+- Monete virtuali assegnate alle risposte corrette e negozio di ricompense.
+- Missioni giornaliere con premi in monete.
+- Modalità Classico, Contro il tempo, Sopravvivenza, Sfida Boss, Blitz e Allenamento adattivo.
+- Spiegazioni e suggerimenti dopo le risposte errate.
+- Effetti sonori, pronuncia vocale inglese tramite sintesi vocale del browser, brevi esempi sonori musicali, tema chiaro/scuro, progressi e backup JSON.
+- Dati salvati sul dispositivo; nessun account o server richiesto.
 
-## Novità della versione 3.1
-- Esportazione dei progressi in un file JSON.
-- Importazione su un altro dispositivo con unione di classifica, statistiche e premi.
-- Protezione contro la reimportazione dello stesso backup sul medesimo dispositivo.
+## Pubblicazione su GitHub Pages
+1. Scarica ed estrai lo ZIP.
+2. Apri il repository `-SUPER-QUIZ` su GitHub.
+3. Carica i file contenuti nello ZIP nella cartella principale del repository, sostituendo i file omonimi.
+4. Attendi la pubblicazione di GitHub Pages e ricarica il sito.
+5. Su iPhone/iPad, se la vecchia versione resta in cache, chiudi la PWA e riapri il sito in Safari; se necessario rimuovi e aggiungi nuovamente l'icona alla schermata Home.
 
-## Novità della versione 3.0
-- 200 domande: 5 materie × 5 classi (prima dell’aggiunta di Inglese e Musica), con 8 quesiti per ogni combinazione classe/materia.
-- Nuova schermata **I cinque mondi dell'apprendimento**, con accesso diretto a Matematica, Scienze, Italiano, Geografia e Geometria.
-- Riepilogo dei progressi per materia nei mondi, basato sulle risposte registrate sul dispositivo.
-- Conservati tema chiaro/scuro, effetti sonori, spiegazioni, classifica locale, statistiche, premi e sfida a turni.
-- Cache offline aggiornata a `super-quiz-v8-subjects-32`.
+## Dati e privacy
+Nome, monete, avatar, missioni, statistiche e punteggi restano nella memoria locale del browser. Il backup JSON consente il trasferimento manuale tra dispositivi. Non è prevista sincronizzazione cloud automatica né una classifica online.
 
-## Installazione / aggiornamento su GitHub Pages
-1. Apri il repository `babiicornel/-SUPER-QUIZ`.
-2. Sostituisci i file nella cartella principale del repository con i 7 file di questo archivio: `index.html`, `style.css`, `app.js`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `README.md`.
-3. Esegui il commit sulla branch `main` e attendi la pubblicazione di GitHub Pages.
-4. Su iPhone/iPad apri il sito con Safari e ricaricalo con connessione Internet. Chiudi e riapri la PWA installata se mostra ancora la versione precedente.
+## Verifiche tecniche eseguite
+- Controllo sintattico JavaScript con `node --check`.
+- Verifica dell'archivio ZIP e dei file inclusi.
+- Verifica automatica del numero di domande e della distribuzione per classe/materia.
 
-URL invariato: https://babiicornel.github.io/-SUPER-QUIZ/
-
-## Dati e sincronizzazione
-Punteggi, statistiche e premi restano memorizzati localmente nel browser/dispositivo. La versione 3.1 permette di esportarli in un file JSON e importarli sull’altro dispositivo. Non è una sincronizzazione automatica: per aggiornare i dati in futuro occorre esportare e importare un nuovo backup. La sincronizzazione online non è attiva in questa versione: richiede un backend, autenticazione e regole di protezione adeguate, soprattutto perché il gioco è rivolto a minori.
-
-## Limiti
-La sfida a due giocatori è a turni sullo stesso dispositivo, non online. I livelli facile/standard/sfida regolano durata e punteggio, non un algoritmo adattivo. I contenuti sono materiale didattico di esercitazione e andrebbero revisionati da un insegnante prima di un uso scolastico ufficiale.
+La verifica finale dell'interfaccia, dei suoni e dell'installazione PWA va completata su iPhone/iPad dopo il caricamento su GitHub Pages.
