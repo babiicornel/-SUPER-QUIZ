@@ -3,7 +3,7 @@ const S=[
 {id:"science",n:"Scienze",e:"🔬",c:"#1b9b69",t:"#eaf8f0",d:"Natura e corpo umano"},
 {id:"italian",n:"Italiano",e:"📚",c:"#e58a35",t:"#fff3e8",d:"Parole e grammatica"},
 {id:"geo",n:"Geografia",e:"🌍",c:"#8660d8",t:"#f2edff",d:"Italia e mondo"},
-{id:"geometry",n:"Geometria",e:"📐",c:"#d45b9c",t:"#fff0f7",d:"Figure e misure"}];
+{id:"geometry",n:"Geometria",e:"📐",c:"#d45b9c",t:"#fff0f7",d:"Figure e misure"},{id:"english",n:"Inglese",e:"🇬🇧",c:"#3979c9",t:"#edf4ff",d:"Words and simple sentences"},{id:"music",n:"Musica",e:"🎵",c:"#b35acb",t:"#f8edff",d:"Suoni, ritmo e strumenti"}];
 const Q=[];
 function add(g,s,p,a,w,x){Q.push({g,s,p,a,w,x})}
 const data={
@@ -124,6 +124,57 @@ const extraData={
 ["Qual è il volume di un parallelepipedo 5 × 3 × 2 cm?","30 cm³",["10 cm³","20 cm³","25 cm³"],"Il volume è lunghezza per larghezza per altezza: 5 × 3 × 2 = 30."],["Qual è la somma degli angoli interni di un triangolo?","180°",["90°","270°","360°"],"In ogni triangolo la somma degli angoli interni è 180 gradi."],["Quale trasformazione ribalta una figura rispetto a una retta?","Simmetria assiale",["Traslazione","Rotazione","Dilatazione"],"La simmetria assiale riflette la figura rispetto a un asse."]]}
 };
 for(let g=1;g<=5;g++)for(const sid of Object.keys(extraData[g]))for(const row of extraData[g][sid])add(g,sid,row[0],row[1],row[2],row[3]);
+// Nuove materie: 5 domande per classe per Inglese e Musica.
+add(1,"english","Come si dice \"ciao\" in inglese?","Hello",["Goodbye", "Please", "Thank you"],"Hello si usa per salutare quando si incontra qualcuno.");
+add(1,"english","Quale parola significa \"gatto\"?","Cat",["Dog", "Sun", "Book"],"Cat significa gatto.");
+add(1,"english","Come si dice \"rosso\" in inglese?","Red",["Blue", "Green", "Yellow"],"Red è il colore rosso.");
+add(1,"english","Quale numero è \"three\"?","3",["2", "4", "5"],"Three significa tre.");
+add(1,"english","Come si dice \"mamma\" in inglese?","Mum",["Dad", "Sister", "Brother"],"Mum è un modo comune per dire mamma.");
+add(1,"music","Quale oggetto si usa per suonare la musica?","Uno strumento",["Una scarpa", "Un quaderno", "Un cucchiaio"],"Gli strumenti musicali producono suoni.");
+add(1,"music","Quale strumento ha tasti bianchi e neri?","Pianoforte",["Tamburo", "Triangolo", "Maracas"],"Il pianoforte si suona premendo i tasti.");
+add(1,"music","Quale suono è più lungo?","Una nota tenuta",["Un battito breve", "Uno schiocco", "Un colpetto"],"Una nota tenuta dura più a lungo di un suono breve.");
+add(1,"music","Con quale parte del corpo battiamo le mani a tempo?","Le mani",["Le orecchie", "Il naso", "I gomiti"],"Battere le mani può seguire il ritmo.");
+add(1,"music","Quale strumento si scuote per fare rumore?","Maracas",["Flauto", "Pianoforte", "Violino"],"Le maracas producono suono quando vengono scosse.");
+add(2,"english","Qual è il plurale di \"cat\"?","Cats",["Cates", "Caties", "Catted"],"Per formare il plurale regolare di cat si aggiunge -s.");
+add(2,"english","Che cosa significa \"Good morning\"?","Buongiorno",["Buonanotte", "Arrivederci", "Per favore"],"Good morning è un saluto usato al mattino.");
+add(2,"english","Completa: \"I ___ happy.\"","am",["is", "are", "be"],"Con il pronome I si usa am.");
+add(2,"english","Quale parola significa \"libro\"?","Book",["Pen", "Desk", "Bag"],"Book significa libro.");
+add(2,"english","Quale colore è \"blue\"?","Blu",["Verde", "Giallo", "Nero"],"Blue significa blu.");
+add(2,"music","Quale strumento si suona soffiando?","Flauto",["Tamburo", "Chitarra", "Triangolo"],"Nel flauto il suono nasce dall’aria soffiata.");
+add(2,"music","Che cosa indica il ritmo?","L’organizzazione dei battiti",["Il colore dello strumento", "Il titolo del brano", "Il volume del libro"],"Il ritmo organizza i suoni nel tempo.");
+add(2,"music","Quale strumento ha corde?","Chitarra",["Tamburello", "Flauto", "Maracas"],"La chitarra produce suoni facendo vibrare le corde.");
+add(2,"music","Quale termine indica un suono piano e delicato?","Piano",["Forte", "Fortissimo", "Acuto"],"In musica piano indica un’intensità bassa.");
+add(2,"music","Quale strumento si percuote?","Tamburo",["Flauto", "Arpa", "Clarinetto"],"Il tamburo si suona colpendone la membrana.");
+add(3,"english","Che cosa significa \"How are you?\"?","Come stai?",["Come ti chiami?", "Quanti anni hai?", "Dove abiti?"],"How are you? chiede come si sente una persona.");
+add(3,"english","Completa: \"She ___ a girl.\"","is",["am", "are", "be"],"Con she si usa is.");
+add(3,"english","Qual è il contrario di \"big\"?","Small",["Tall", "Long", "Fast"],"Small significa piccolo ed è il contrario di big.");
+add(3,"english","Come si dice \"Mi chiamo Anna\"?","My name is Anna",["I am fine Anna", "I have Anna", "My age Anna"],"My name is si usa per dire il proprio nome.");
+add(3,"english","Quale parola significa \"scuola\"?","School",["Kitchen", "Garden", "Window"],"School significa scuola.");
+add(3,"music","Quante linee ha il pentagramma?","Cinque",["Quattro", "Sei", "Sette"],"Il pentagramma è formato da cinque linee e quattro spazi.");
+add(3,"music","Quale chiave si usa comunemente per le note acute?","Chiave di violino",["Pausa", "Diesis", "Doppia stanghetta"],"La chiave di violino stabilisce il riferimento delle note.");
+add(3,"music","Quale famiglia comprende violino e violoncello?","Archi",["Fiati", "Percussioni", "Tastiere"],"Violino e violoncello sono strumenti ad arco.");
+add(3,"music","Che cosa indica il tempo musicale?","La scansione regolare dei battiti",["Il nome del compositore", "Il colore delle note", "La grandezza dello strumento"],"Il tempo organizza i battiti in modo regolare.");
+add(3,"music","Quale strumento appartiene alle percussioni?","Xilofono",["Oboe", "Violino", "Arpa"],"Lo xilofono produce suoni per percussione delle sue barre.");
+add(4,"english","Completa: \"They ___ playing.\"","are",["is", "am", "be"],"Con they si usa are.");
+add(4,"english","Qual è il passato di \"play\"?","Played",["Playing", "Plays", "Playes"],"Il passato regolare di play si forma aggiungendo -ed.");
+add(4,"english","Che cosa significa \"There are two apples\"?","Ci sono due mele",["C’è una mela", "Voglio due mele", "Le mele sono rosse"],"There are indica la presenza di più elementi.");
+add(4,"english","Quale parola significa \"sempre\"?","Always",["Never", "Sometimes", "Yesterday"],"Always significa sempre.");
+add(4,"english","Come si dice \"Dov’è la stazione?\"?","Where is the station?",["Who is the station?", "When are station?", "What station is?"],"Where si usa per chiedere dove si trova qualcosa.");
+add(4,"music","Quale figura musicale dura normalmente due semiminime?","Minima",["Semiminima", "Croma", "Semicroma"],"La minima vale normalmente due semiminime.");
+add(4,"music","Che cosa indica il forte (f)?","Suonare con intensità elevata",["Suonare piano", "Aumentare la velocità", "Fermarsi"],"Forte è un’indicazione di dinamica.");
+add(4,"music","Quale strumento a fiato ha un’ancia semplice?","Clarinetto",["Flauto dolce", "Violoncello", "Timpano"],"Il clarinetto è uno strumento a fiato con ancia semplice.");
+add(4,"music","Come si chiama la velocità di esecuzione?","Tempo",["Timbro", "Altezza", "Intensità"],"Il tempo indica la velocità di esecuzione.");
+add(4,"music","Quale segno alza una nota di un semitono?","Diesis",["Bemolle", "Bequadro", "Pausa"],"Il diesis alza la nota di un semitono.");
+add(5,"english","Completa: \"Yesterday I ___ to school.\"","went",["go", "goes", "going"],"Went è il passato irregolare del verbo go.");
+add(5,"english","Quale frase è al present continuous?","She is reading",["She reads every day", "She read yesterday", "She will read"],"Il present continuous si forma con be più verbo in -ing.");
+add(5,"english","Che cosa significa \"How much does it cost?\"?","Quanto costa?",["Quanto pesa?", "Che ore sono?", "Dove si compra?"],"La domanda chiede il prezzo di qualcosa.");
+add(5,"english","Qual è il comparativo di \"tall\"?","Taller",["Tallest", "More tall", "Tall"],"Il comparativo regolare di tall è taller.");
+add(5,"english","Completa: \"There isn’t ___ milk.\"","any",["many", "a few", "some"],"Nelle frasi negative any si usa comunemente con nomi non numerabili.");
+add(5,"music","Quale intervallo collega due note con lo stesso nome a diversa altezza?","Ottava",["Quinta", "Terza", "Sesta"],"L’ottava collega due note con lo stesso nome.");
+add(5,"music","Che cosa indica il bemolle?","Abbassa una nota di un semitono",["Alza una nota di un semitono", "Annulla una pausa", "Raddoppia la durata"],"Il bemolle abbassa l’altezza di un semitono.");
+add(5,"music","Quale forma musicale fa ritornare un tema principale?","Rondò",["Scala", "Accordo", "Cadenza"],"Nel rondò il tema principale ritorna alternandosi a episodi.");
+add(5,"music","Quale elemento distingue la qualità caratteristica di un suono?","Timbro",["Durata soltanto", "Velocità soltanto", "Numero di battute"],"Il timbro distingue sorgenti sonore diverse.");
+add(5,"music","Quale indicazione significa diminuire gradualmente l’intensità?","Diminuendo",["Crescendo", "Allegro", "Adagio"],"Diminuendo indica una diminuzione graduale del volume.");
 
 
 const state={screen:"home",grade:3,subject:"mixed",difficulty:"standard",name:"",questions:[],index:0,score:0,answered:false,chosen:null,players:[],turn:0,sound:true};
@@ -134,19 +185,21 @@ function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function subject(id){return S.find(s=>s.id===id)}
 function go(screen){state.screen=screen;render()}
-function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I cinque mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e cinque i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
-function home(){return `<section class="hero"><div class="mascot">🦉</div><h1>SUPER QUIZ 3.0</h1><p>Il gufo saggio ti accompagna nella sfida!</p><div class="chips" style="justify-content:center"><span class="chip">5 materie</span><span class="chip">5 classi</span><span class="chip">200 domande curate</span></div></section>
+function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I sette mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e sette i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
+function home(){return `<section class="hero"><div class="mascot">🦉</div><h1>SUPER QUIZ 3.2</h1><p>Il gufo saggio ti accompagna nella sfida!</p><div class="chips" style="justify-content:center"><span class="chip">7 materie</span><span class="chip">5 classi</span><span class="chip">250 domande</span></div></section>
 <section class="panel"><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join("")}</div></section>
 <section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(s=>`<button class="subject ${state.subject===s.id?'active':''}" data-subject="${s.id}" style="--tint:${s.t};--color:${s.c}"><span class="emoji">${s.e}</span><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join("")}</div></section>
 <section class="panel"><div class="title">Livello di difficoltà</div><div class="chips">${["facile","standard","sfida"].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${["🌱 Facile","⭐ Standard","🔥 Sfida"][i]}</button>`).join("")}</div><p class="muted">Il livello modifica il numero di opzioni e la soglia dei premi.</p></section>
-<button class="btn" id="start">🚀 INIZIA LA PARTITA</button><div class="actions"><button class="btn alt" id="rank">🏆 Classifica</button><button class="btn alt" id="stats">📊 Progressi</button></div><div class="actions"><button class="btn alt" id="badges">🎖️ Collezione premi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div style="height:9px"></div><button class="btn alt" id="worlds">🗺️ Esplora i 5 mondi</button>`}
+<button class="btn" id="start">🚀 INIZIA LA PARTITA</button><div class="actions"><button class="btn alt" id="rank">🏆 Classifica</button><button class="btn alt" id="stats">📊 Progressi</button></div><div class="actions"><button class="btn alt" id="badges">🎖️ Collezione premi</button><button class="btn alt" id="multi">👥 Sfida a turni</button></div><div style="height:9px"></div><button class="btn alt" id="worlds">🗺️ Esplora i 7 mondi</button><section class="panel backup-panel"><div class="title">💾 Trasferisci i progressi</div><p class="muted">Esporta un backup da questo dispositivo e importalo sull'altro. Classifica, statistiche e premi verranno uniti senza duplicare lo stesso backup.</p><div class="actions"><button class="btn alt" id="exportData">⬇️ Esporta progressi</button><button class="btn alt" id="importData">⬆️ Importa progressi</button></div><input id="backupFile" type="file" accept=".json,application/json" hidden><small class="muted">Il file resta sotto il tuo controllo: salvalo in File o trasferiscilo con AirDrop/iCloud Drive.</small></section>`}
 function studyTip(q){
  const tips={
   math:"Leggi con calma i dati, individua l'operazione necessaria e controlla il risultato con una stima o con l'operazione inversa.",
   science:"Collega la risposta alla caratteristica osservabile o alla funzione dell'organismo, del fenomeno o dell'ambiente descritto.",
   italian:"Osserva il significato della frase e il ruolo della parola: chiediti che cosa indica e quale funzione svolge.",
   geo:"Prova a collegare il nome al luogo sulla carta geografica e ricorda le caratteristiche che distinguono quel territorio.",
-  geometry:"Immagina o disegna la figura, conta lati e vertici e scegli la proprietà o la formula adatta."
+  geometry:"Immagina o disegna la figura, conta lati e vertici e scegli la proprietà o la formula adatta.",
+  english:"Leggi tutta la frase, cerca le parole che danno indizi e controlla il soggetto e il tempo verbale.",
+  music:"Ascolta o immagina il suono: pensa a ritmo, altezza, intensità, timbro e caratteristiche degli strumenti."
  };
  return tips[q.s]||"Rileggi la domanda, individua le informazioni importanti e prova a spiegare a parole perché la risposta è corretta.";
 }
@@ -173,12 +226,36 @@ function bind(){
  document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>{state.grade=+b.dataset.grade;playSound("tap");render()});
  document.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.subject;playSound("select");render()});
  document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{state.difficulty=b.dataset.diff;playSound("tap");render()});
+ $("#exportData")?.addEventListener("click",exportProgress);$("#importData")?.addEventListener("click",()=>$("#backupFile")?.click());$("#backupFile")?.addEventListener("change",importProgress);
  $("#start")?.addEventListener("click",startGame);$("#rank")?.addEventListener("click",()=>go("rank"));$("#stats")?.addEventListener("click",()=>go("stats"));$("#badges")?.addEventListener("click",()=>go("badges"));$("#multi")?.addEventListener("click",()=>go("multi"));$("#worlds")?.addEventListener("click",()=>go("worlds"));document.querySelectorAll("[data-world]").forEach(b=>b.onclick=()=>{state.subject=b.dataset.world;playSound("select");go("home")});
  $("#quit")?.addEventListener("click",()=>{if(confirm("Vuoi interrompere la partita?"))go("home")});
  document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b.dataset.answer));$("#next")?.addEventListener("click",next);
  $("#again")?.addEventListener("click",startGame);$("#home")?.addEventListener("click",()=>go("home"));
  $("#reset")?.addEventListener("click",()=>{if(confirm("Cancellare tutti i punteggi salvati su questo dispositivo?")){scores=[];storage.set("scores",scores);render()}});
  $("#startMulti")?.addEventListener("click",startMulti);
+}
+function exportProgress(){
+ const backup={app:"SUPER QUIZ",version:1,createdAt:new Date().toISOString(),backupId:`${Date.now()}-${Math.random().toString(36).slice(2)}`,data:{scores,stats,badges:earned,theme:localStorage.getItem("sq2_theme")||"dark"}};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`SUPER-QUIZ-progressi-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ alert("Backup creato. Su iPhone/iPad scegli di salvarlo nell'app File o condividilo con AirDrop/iCloud Drive.");
+}
+async function importProgress(event){
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(backup.app!=="SUPER QUIZ"||backup.version!==1||!backup.data||!Array.isArray(backup.data.scores)||typeof backup.data.stats!=="object"||!Array.isArray(backup.data.badges)||typeof backup.backupId!=="string")throw new Error("Formato non valido");
+  const imported=storage.get("importedBackups",[]);if(imported.includes(backup.backupId)){alert("Questo backup è già stato importato su questo dispositivo.");event.target.value="";return;}
+  if(!confirm(`Importare i progressi dal backup del ${new Date(backup.createdAt).toLocaleDateString("it-IT")}? I punteggi, le statistiche e i premi saranno uniti a quelli presenti.`)){event.target.value="";return;}
+  const key=x=>[x.name,x.grade,x.score,x.subject,x.date].join("|");const known=new Set(scores.map(key));let added=0;
+  for(const item of backup.data.scores){if(!item||typeof item.name!=="string"||![1,2,3,4,5].includes(Number(item.grade))||!Number.isFinite(Number(item.score))||typeof item.date!=="string")continue;if(!known.has(key(item))){scores.push(item);known.add(key(item));added++;}}
+  storage.set("scores",scores);
+  for(const [sid,st] of Object.entries(backup.data.stats)){if(!st||typeof st!=="object")continue;const cur=stats[sid]||{games:0,correct:0,total:0};stats[sid]={games:(Number(cur.games)||0)+(Number(st.games)||0),correct:(Number(cur.correct)||0)+(Number(st.correct)||0),total:(Number(cur.total)||0)+(Number(st.total)||0)};}
+  storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);
+  imported.push(backup.backupId);storage.set("importedBackups",imported.slice(-100));
+  alert(`Importazione completata! ${added} nuovi risultati aggiunti. Statistiche e premi aggiornati.`);render();
+ }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 3.2.");}
+ event.target.value="";
 }
 function startGame(){let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let pool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));let chosen=[];if(state.subject==="mixed"){for(let s of S){let item=shuffle(pool.filter(q=>q.s===s))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,(state.difficulty==="facile"?5:10)-chosen.length))}else chosen=shuffle(pool).slice(0,state.difficulty==="facile"?5:10);state.questions=chosen.slice(0,10).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];playSound("start");go("quiz")}
 function answer(val){if(state.answered)return;state.chosen=val;state.answered=true;let q=state.questions[state.index];if(val===q.a){state.score+=state.difficulty==="sfida"?15:10;playSound("correct")}else playSound("wrong");render()}
