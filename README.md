@@ -1,39 +1,30 @@
-# SUPER QUIZ 6.5 — aggiornamento e ampliamento editoriale
+# SUPER QUIZ 6.6
 
 ## Novità
-- Corretta la dicitura della schermata iniziale: SUPER QUIZ 6.5.
-- Aggiornati titolo della pagina, intestazione, manifest e cache del Service Worker alla versione 6.5.
-- Aggiunti 60 quesiti editoriali candidati: uno per ciascuna combinazione di 12 materie e 5 classi.
-- Dopo il filtro dei duplicati esatti, 49 quesiti risultano nuovi.
-- Totale effettivo: **1.112 domande**, 12 materie e 5 classi.
+- Aggiornata l'edizione a SUPER QUIZ 6.6 in schermata, intestazione, titolo pagina e manifest.
+- Aggiunti 60 quesiti editoriali candidati: 5 per ciascuna delle 12 materie, distribuiti uno per ogni classe dalla 1ª alla 5ª primaria. Dopo il filtro dei duplicati, 47 sono nuovi: il totale passa da 1.112 a **1.159 domande**.
+- Migliorato il mescolamento casuale delle domande e delle risposte con algoritmo Fisher–Yates.
+- Aggiornata la cache PWA alla versione `super-quiz-v18-super-quiz-66`.
 
-## Distribuzione effettiva per materia
+## Distribuzione finale per materia
+
 | Materia | Domande |
 |---|---:|
-| Matematica | 148 |
-| Scienze | 100 |
-| Italiano | 100 |
-| Geografia | 102 |
-| Geometria | 143 |
-| Inglese | 87 |
-| Musica | 88 |
-| Storia | 70 |
-| Tecnologia e informatica | 68 |
-| Arte e immagine | 69 |
-| Educazione fisica | 67 |
-| Educazione civica | 70 |
+| Matematica | 151 |
+| Scienze | 105 |
+| Italiano | 105 |
+| Geografia | 105 |
+| Geometria | 146 |
+| Inglese | 90 |
+| Musica | 92 |
+| Storia | 74 |
+| Tecnologia e informatica | 73 |
+| Arte e immagine | 72 |
+| Educazione fisica | 71 |
+| Educazione civica | 75 |
 
-## Protezione dei progressi
-- Non sono state modificate le chiavi LocalStorage già usate dall'app.
-- Profilo, monete, statistiche e Quaderno degli errori restano archiviati sul dispositivo come prima.
-- Il cambio della cache PWA serve a far scaricare i nuovi file; non cancella i dati LocalStorage.
-- La PWA non sincronizza automaticamente i progressi tra dispositivi: usa la funzione di esportazione backup già presente.
+## Conservazione dei progressi
+Non sono state modificate le chiavi LocalStorage dell'app. Profilo, monete, statistiche e Quaderno degli errori restano salvati sul dispositivo. Prima di pubblicare una nuova versione, esporta comunque un backup JSON e conserva una copia dei file attuali.
 
-## Controlli eseguiti
-- `node --check app.js`: sintassi JavaScript valida.
-- Esecuzione del generatore delle domande: 1.112 domande, 12 materie e 5 classi.
-- Controllo automatico: nessuna domanda senza testo/risposta/spiegazione, nessuna domanda con alternative duplicate o soluzione tra i distrattori.
-- Controllo duplicati esatti per classe, materia e testo: zero duplicati.
-- Integrità ZIP verificata.
-
-**Limite del collaudo:** non è stato eseguito un test interattivo su iPhone/iPad. Dopo aver pubblicato i file su GitHub Pages, apri il sito in Safari e verifica schermata iniziale, selezione classe/materia, avvio quiz e progressi. Conserva prima una copia del repository.
+## Controlli
+Il pacchetto è stato sottoposto a controllo di sintassi JavaScript, controllo del numero e della struttura delle domande, verifica dei duplicati esatti e integrità ZIP. Il collaudo interattivo su iPhone/iPad deve essere eseguito dopo la pubblicazione su GitHub Pages.
