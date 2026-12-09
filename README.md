@@ -1,26 +1,26 @@
-# SUPER QUIZ 6.0 — Fase 1: consolidamento della banca dati
+# SUPER QUIZ 6.1 — Fase 2: correzioni e controllo qualità
 
-Questa build parte dal progetto SUPER QUIZ 5.0 e mantiene la struttura PWA, le schermate e le funzioni applicative esistenti.
+Questa build prosegue dal progetto SUPER QUIZ 6.0 Fase 1. Mantiene l'app PWA e le funzioni esistenti, aggiornando la banca dati generata e correggendo alcuni difetti individuati nei controlli automatici.
 
-## Intervento eseguito
-- Aggiornato il branding a SUPER QUIZ 6.0.
-- Eliminati i suffissi artificiali del tipo “(domanda 27)” che facevano apparire diversi quesiti identici.
-- Le cinque nuove materie ora caricano soltanto i quesiti realmente presenti nell'archivio sorgente, senza moltiplicarli per 60 tramite contesti generici.
-- Inserito un controllo di deduplicazione esatta per classe, materia e testo.
-- Aggiornata la cache del service worker per forzare l'aggiornamento della PWA.
+## Modifiche
+- Corrette le alternative delle domande di calcolo: le tre risposte errate generate non coincidono più con la soluzione e non si duplicano tra loro.
+- Rivista la generazione delle domande di geometria: ora alterna perimetro e area di quadrati e rettangoli, con tracce numeriche differenti.
+- Corretto il generatore di matematica per la prima classe, che in precedenza produceva meno quesiti unici del previsto.
+- Il generatore di matematica e geometria evita di aggiungere due volte la stessa traccia nella stessa classe e materia.
+- Aggiornati titolo, manifest e cache PWA alla versione 6.1.
 
-## Nota sulla banca dati
-Questa è una build di consolidamento, non la banca dati finale da 18.000 domande. Il numero mostrato dall'app è calcolato sui quesiti effettivamente caricati. Non vengono dichiarate come distinte domande che differiscono soltanto per una parentesi o un numero progressivo.
+## Conteggio effettivo
+- 867 domande caricate nel codice.
+- 12 materie e 5 classi.
+- I cinque nuovi ambiti (Storia, Tecnologia e informatica, Arte e immagine, Educazione fisica, Educazione civica) hanno ancora 5 domande per classe ciascuno in questa fase.
 
-## Funzioni
-Il codice applicativo preesistente è mantenuto, compresi modalità di gioco, spiegazioni, progressi locali, classifica, avatar, negozio, missioni, mondi, backup/importazione e Quaderno degli errori. La persistenza locale usa le chiavi già presenti per non azzerare automaticamente i progressi.
+Il conteggio è quello effettivamente ottenuto eseguendo il generatore JavaScript, non un obiettivo dichiarato. Questa build **non contiene ancora 18.000 domande**: l'ampliamento editoriale delle banche dati resta un'attività successiva e dovrà essere verificato per materia e classe.
 
-## Pubblicazione GitHub Pages
-1. Scarica e conserva una copia della versione 5.0.
-2. Estrai tutti i file dello ZIP.
-3. Carica i file nella radice del repository GitHub Pages, sostituendo quelli precedenti.
-4. Attendi la pubblicazione.
-5. Su iPhone/iPad chiudi e riapri la PWA. Se resta la vecchia versione, rimuovi la PWA dalla Home e aggiungila nuovamente da Safari dopo aver verificato il sito.
+## Controlli eseguiti
+- `node --check app.js`: controllo sintattico JavaScript.
+- Esecuzione del generatore in ambiente Node con `localStorage` simulato: 867 domande.
+- Controllo automatico di ogni domanda: testo e spiegazione non vuoti, tre alternative, soluzione non presente tra le alternative errate e quattro opzioni distinte.
+- Controllo dei duplicati esatti per classe, materia e testo.
+- Integrità dell'archivio ZIP.
 
-## Collaudo
-Il pacchetto è stato sottoposto a controllo statico e verifica di integrità ZIP. È necessario completare il collaudo funzionale su Safari iOS/iPadOS, in particolare backup, importazione, progressi e Quaderno degli errori.
+Non è stato eseguito un collaudo interattivo su iPhone/iPad. Prima di sostituire la versione pubblicata, conserva una copia di backup del repository e verifica l'app da Safari.
