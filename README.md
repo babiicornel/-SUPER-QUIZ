@@ -1,4 +1,4 @@
-# SUPER QUIZ 6.1 — Fase 2: correzioni e controllo qualità
+# SUPER QUIZ 6.2 — Fase 2: correzioni e controllo qualità
 
 Questa build prosegue dal progetto SUPER QUIZ 6.0 Fase 1. Mantiene l'app PWA e le funzioni esistenti, aggiornando la banca dati generata e correggendo alcuni difetti individuati nei controlli automatici.
 
@@ -24,3 +24,12 @@ Il conteggio è quello effettivamente ottenuto eseguendo il generatore JavaScrip
 - Integrità dell'archivio ZIP.
 
 Non è stato eseguito un collaudo interattivo su iPhone/iPad. Prima di sostituire la versione pubblicata, conserva una copia di backup del repository e verifica l'app da Safari.
+
+
+## Versione 6.2 — ampliamento editoriale
+- Inseriti 125 nuovi quesiti editoriali candidati (5 per classe in ciascuna delle cinque materie); dopo il filtro dei duplicati esatti, 122 sono effettivamente nuovi.
+- Ogni quesito contiene una risposta corretta, tre alternative e una spiegazione.
+- Le domande sono inserite senza suffissi artificiali e senza duplicati esatti per classe e materia.
+- Restano invariati i dati locali e le funzioni preesistenti; il collaudo su iPhone/iPad deve essere effettuato dopo la pubblicazione.
+
+- Totale effettivo della banca dati: 989 domande (conteggio dopo il filtro dei duplicati).
