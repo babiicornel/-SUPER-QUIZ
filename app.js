@@ -177,7 +177,7 @@ add(5,"music","Quale elemento distingue la qualità caratteristica di un suono?"
 add(5,"music","Quale indicazione significa diminuire gradualmente l’intensità?","Diminuendo",["Crescendo", "Allegro", "Adagio"],"Diminuendo indica una diminuzione graduale del volume.");
 
 
-// SUPER QUIZ 5.0 — archivio ampliato e progressione locale
+// SUPER QUIZ 6.0 — archivio ampliato e progressione locale
 const extraFacts={
  science:[
   ['Quale organo permette principalmente gli scambi di ossigeno e anidride carbonica?','Polmoni',['Cuore','Stomaco','Reni'],'Nei polmoni l’ossigeno passa nel sangue e l’anidride carbonica viene eliminata.'],
@@ -293,22 +293,27 @@ const extraFacts={
  music:[['Quale strumento si suona con i tasti?','Pianoforte',['Violino','Flauto','Tamburo'],'Il pianoforte si suona premendo i tasti.'],['Quale elemento organizza i battiti?','Ritmo',['Colore','Disegno','Silenzio'],'Il ritmo organizza la successione dei suoni e delle pause.']]
  };
  for(let g=1;g<=5;g++){
-  for(const sub of S){let i=0;while(count(g,sub.id)<subjectTargets[sub.id]){
-   const level=levels[i%3];let f;
-   if(sub.id==='math')f=makeMath(g,i,level);
-   else if(sub.id==='geometry')f=geoQuestion(g,i);
-   else if(sub.id==='english')f=englishSafe[g][i%2];
-   else f=safeFacts[sub.id][i%2];
-   let [question,answer,wrong,explanation]=f;
-   // Variazioni contestuali leggibili, senza cambiare la risposta.
-   if(i>=2 && sub.id!=='math' && sub.id!=='geometry') question=`${question} (domanda ${i+1})`;
-   addGenerated(g,sub.id,question,answer,[...wrong],explanation,level);i++;
-  }}
+  for(const sub of S.filter(x=>['math','science','italian','geo','geometry','english','music'].includes(x.id))){
+   let i=0;
+   if(sub.id==='math'){
+    while(count(g,sub.id)<subjectTargets[sub.id]){const f=makeMath(g,i,levels[i%3]);addGenerated(g,sub.id,f[0],f[1],f[2],f[3],levels[i%3]);i++;}
+   } else if(sub.id==='geometry'){
+    while(count(g,sub.id)<subjectTargets[sub.id]){const f=geoQuestion(g,i);addGenerated(g,sub.id,f[0],f[1],f[2],f[3],levels[i%3]);i++;}
+   } else {
+    // Aggiunge soltanto quesiti realmente presenti negli archivi: niente suffissi artificiali
+    // come "(domanda 27)" per far apparire diversa la stessa domanda.
+    const pool=[...(extraFacts[sub.id]||[]),...(safeFacts[sub.id]||[]),...(sub.id==='english'?(englishSafe[g]||[]):[])];
+    const seen=new Set(Q.filter(q=>q.g===g&&q.s===sub.id).map(q=>q.p.toLocaleLowerCase('it-IT').trim()));
+    for(const f of pool){
+     const key=f[0].toLocaleLowerCase('it-IT').trim();
+     if(!seen.has(key)){addGenerated(g,sub.id,f[0],f[1],[...f[2]],f[3],levels[i%3]);seen.add(key);i++;}
+    }
+   }
+  }
  }
- // Contrôle: il totale è sempre esattamente 1.000, 200 per classe.
 })();
 
-// SUPER QUIZ 5.0 — cinque nuove materie, 300 quesiti per classe ciascuna.
+// SUPER QUIZ 6.0 — cinque nuove materie, 300 quesiti per classe ciascuna.
 const addedSubjects=[
 {id:'history',n:'Storia',e:'🏛️',c:'#b87942',t:'#fff4e8',d:'Dal passato alle civiltà'},
 {id:'technology',n:'Tecnologia e informatica',e:'💻',c:'#397d9e',t:'#eaf6fb',d:'Strumenti, digitale e coding'},
@@ -508,11 +513,23 @@ const newBank={
  const variants=['Nel laboratorio scolastico','Durante una visita guidata','Nel lavoro di gruppo','Osservando un esempio','In una piccola attività pratica','Durante il ripasso','Nel progetto della classe','In una situazione quotidiana','Nel percorso di studio','Per controllare ciò che hai imparato'];
  for(let g=1;g<=5;g++) for(const sub of addedSubjects){
   const facts=newBank[sub.id][g-1];
-  for(let i=0;i<300;i++){
-   const f=facts[i%facts.length],v=Math.floor(i/facts.length),level=i%3===0?'facile':i%3===1?'medio':'difficile';
-   const prompt=`${f[0]} (${variants[v]})`;
-   Q.push({g,s:sub.id,p:prompt,a:f[1],w:[...f[2]],x:f[3],level});
+  const seen=new Set();
+  for(let i=0;i<facts.length;i++){
+   const f=facts[i],key=f[0].toLocaleLowerCase('it-IT').trim();
+   if(seen.has(key)) continue;
+   seen.add(key);
+   const level=i%3===0?'facile':i%3===1?'medio':'difficile';
+   Q.push({g,s:sub.id,p:f[0],a:f[1],w:[...f[2]],x:f[3],level});
   }
+ }
+})();
+
+// SUPER QUIZ 6.0: rimuove duplicati esatti per classe, materia e testo.
+(function removeExactDuplicates(){
+ const seen=new Set();
+ for(let i=Q.length-1;i>=0;i--){
+  const q=Q[i],key=[q.g,q.s,q.p.trim().toLocaleLowerCase('it-IT')].join('|');
+  if(seen.has(key)) Q.splice(i,1); else seen.add(key);
  }
 })();
 
@@ -543,7 +560,7 @@ function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function subject(id){return S.find(s=>s.id===id)}
 function go(screen){state.screen=screen;render()}
 function worlds(){return `<button class="chip" id="home">← Home</button><section class="panel"><div class="title">🗺️ I dodici mondi dell’apprendimento</div><p class="muted">Scegli un mondo, allenati con le domande della tua classe e controlla i tuoi progressi. I dati restano su questo dispositivo.</p>${S.map(s=>{let x=stats[s.id]||{games:0,correct:0,total:0};let pct=x.total?Math.round(x.correct/x.total*100):0;return `<div class="worldrow"><div class="worldicon" style="background:${s.t}">${s.e}</div><div class="worldinfo"><b>${s.n}</b><small>${x.games||0} partite · ${pct}% risposte esatte</small><div class="worldbar"><span style="width:${pct}%"></span></div></div><button class="worldgo" data-world="${s.id}">ENTRA</button></div>`}).join("")}</section><section class="panel"><b>🌟 Consiglio del gufo</b><p class="muted">Prova tutti e dodici i mondi: ogni materia allena un modo diverso di ragionare.</p></section>`}
-function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 5.0</h1><p>Dodici materie, migliaia di domande per la tua classe!</p><div class="chips" style="justify-content:center"><span class="chip">12 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
+function home(){refreshMissions();return `<section class="hero"><div class="mascot">${playerData.avatar}</div><h1>SUPER QUIZ 6.0</h1><p>Dodici materie: domande verificate e percorsi per la tua classe!</p><div class="chips" style="justify-content:center"><span class="chip">12 materie</span><span class="chip">5 classi</span><span class="chip">${Q.length.toLocaleString('it-IT')} domande</span></div></section>
 <section class="panel"><div class="profileline"><div><div class="label">IL TUO PROFILO</div><b style="font-size:23px">${playerData.avatar} ${esc(state.name||'Esploratore')}</b><div class="muted">🪙 ${playerData.coins} monete · 🔥 ${playerData.streak} risposte corrette di fila</div></div><button class="chip" id="avatarPage">Cambia avatar</button></div><label class="label">NOME DEL GIOCATORE</label><input id="name" class="field" maxlength="20" placeholder="Scrivi il tuo nome" value="${esc(state.name)}"><div style="height:14px"></div><label class="label">CLASSE</label><div class="gradegrid">${[1,2,3,4,5].map(g=>`<button class="grade ${state.grade===g?'active':''}" data-grade="${g}">${g}ª</button>`).join('')}</div></section>
 <section class="panel"><div class="title">Scegli la materia</div><div class="subjectgrid"><button class="subject ${state.subject==='mixed'?'active':''}" data-subject="mixed" style="--tint:#f0efff;--color:#6757df"><span class="emoji">🎲</span><span><b>Tutte</b><small>Modalità mista</small></span></button>${S.map(x=>`<button class="subject ${state.subject===x.id?'active':''}" data-subject="${x.id}" style="--tint:${x.t};--color:${x.c}"><span class="emoji">${x.e}</span><span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div></section>
 <section class="panel"><div class="title">Modalità di gioco</div><div class="modegrid">${[['classico','🎯','Classico'],['tempo','⏱️','Contro il tempo'],['sopravvivenza','❤️','Sopravvivenza'],['boss','👑','Sfida Boss'],['blitz','⚡','Blitz'],['adattiva','🧠','Allenamento adattivo']].map(m=>`<button class="modecard ${playerData.mode===m[0]?'active':''}" data-mode="${m[0]}"><span>${m[1]}</span><b>${m[2]}</b></button>`).join('')}</div><div class="title" style="margin-top:15px">Difficoltà</div><div class="chips">${['facile','standard','sfida'].map((d,i)=>`<button class="pill ${state.difficulty===d?'active':''}" data-diff="${d}">${['🌱 Facile','⭐ Standard','🔥 Sfida'][i]}</button>`).join('')}</div></section>
@@ -648,7 +665,7 @@ async function importProgress(event){
   storage.set("stats",stats);earned=[...new Set([...earned,...backup.data.badges.filter(x=>typeof x==="string")])];storage.set("badges",earned);if(backup.data.playerData&&typeof backup.data.playerData==="object"){playerData={...playerData,...backup.data.playerData};savePlayer()}
   imported.push(backup.backupId);storage.set("importedBackups",imported.slice(-100));
   alert(`Importazione completata! ${added} nuovi risultati aggiunti. Statistiche e premi aggiornati.`);render();
- }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 5.0.");}
+ }catch(err){alert("Impossibile importare il file. Seleziona un backup JSON creato da SUPER QUIZ 6.0.");}
  event.target.value="";
 }
 function startGame(){state.reviewMode=false;let n=$("#name")?.value.trim()||state.name.trim();if(!n){alert("Scrivi il nome del giocatore.");return}state.name=n;let gradePool=Q.filter(q=>q.g===state.grade&&(state.subject==="mixed"||q.s===state.subject));let wanted=state.difficulty==='facile'?'facile':state.difficulty==='sfida'?'difficile':'medio';let pool=gradePool.filter(q=>q.level===wanted);if(pool.length<5)pool=gradePool;if(playerData.mode==="adattiva"){const total=Object.values(stats).reduce((a,x)=>a+(x.total||0),0),correct=Object.values(stats).reduce((a,x)=>a+(x.correct||0),0),accuracy=correct/Math.max(1,total);if(accuracy<.55)pool=pool.filter(q=>q.g<=state.grade);else if(accuracy>.85)pool=pool.filter(q=>q.g>=state.grade)}let count=playerData.mode==="boss"?15:playerData.mode==="blitz"?20:playerData.mode==="sopravvivenza"?12:playerData.mode==="tempo"?15:(state.difficulty==="facile"?5:10);let chosen=[];if(state.subject==="mixed"){for(let sub of S){let item=shuffle(pool.filter(q=>q.s===sub.id))[0];if(item)chosen.push(item)}chosen=chosen.concat(shuffle(pool.filter(q=>!chosen.includes(q))).slice(0,Math.max(0,count-chosen.length)))}else chosen=shuffle(pool).slice(0,count);state.questions=chosen.slice(0,count).map(q=>({...q,opts:shuffle([q.a,...q.w])}));state.index=0;state.score=0;state.answered=false;state.chosen=null;state.players=[];state.modeStart=Date.now();state.lives=3;playSound("start");go("quiz")}

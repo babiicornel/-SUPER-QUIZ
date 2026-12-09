@@ -1,21 +1,26 @@
-# SUPER QUIZ 5.0
+# SUPER QUIZ 6.0 — Fase 1: consolidamento della banca dati
 
-## Archivio didattico
-- 12 materie e 5 classi della scuola primaria.
-- Le 7 materie già presenti nella 4.2 sono mantenute.
-- Aggiunte Storia, Tecnologia e informatica, Arte e immagine, Educazione fisica ed Educazione civica.
-- Per ciascuna delle 5 nuove materie sono presenti 300 voci per classe (1.500 per materia; 7.500 nuove voci).
-- Totale previsto: 8.500 voci (1.000 preesistenti + 7.500 nuove).
+Questa build parte dal progetto SUPER QUIZ 5.0 e mantiene la struttura PWA, le schermate e le funzioni applicative esistenti.
 
-## Funzioni mantenute
-La versione deriva da SUPER QUIZ 4.2 e conserva selezione classe/materia, modalità di gioco, spiegazioni, progressi locali, classifica, avatar, negozio, missioni, mondi, backup/importazione e Quaderno degli errori con rimozione dopo tre risposte corrette consecutive.
+## Intervento eseguito
+- Aggiornato il branding a SUPER QUIZ 6.0.
+- Eliminati i suffissi artificiali del tipo “(domanda 27)” che facevano apparire diversi quesiti identici.
+- Le cinque nuove materie ora caricano soltanto i quesiti realmente presenti nell'archivio sorgente, senza moltiplicarli per 60 tramite contesti generici.
+- Inserito un controllo di deduplicazione esatta per classe, materia e testo.
+- Aggiornata la cache del service worker per forzare l'aggiornamento della PWA.
 
-## Installazione GitHub Pages
-1. Conservare una copia della 4.2.
-2. Estrarre lo ZIP.
-3. Caricare tutti gli 8 file nella cartella principale del repository GitHub, sostituendo quelli precedenti.
-4. Attendere la pubblicazione GitHub Pages.
-5. Chiudere e riaprire Safari; se necessario ricaricare il sito per aggiornare la cache.
+## Nota sulla banca dati
+Questa è una build di consolidamento, non la banca dati finale da 18.000 domande. Il numero mostrato dall'app è calcolato sui quesiti effettivamente caricati. Non vengono dichiarate come distinte domande che differiscono soltanto per una parentesi o un numero progressivo.
 
-## Nota sul collaudo
-Il pacchetto richiede verifica funzionale su iPhone/iPad. Il controllo JavaScript e l'integrità dello ZIP non sostituiscono il collaudo sul dispositivo.
+## Funzioni
+Il codice applicativo preesistente è mantenuto, compresi modalità di gioco, spiegazioni, progressi locali, classifica, avatar, negozio, missioni, mondi, backup/importazione e Quaderno degli errori. La persistenza locale usa le chiavi già presenti per non azzerare automaticamente i progressi.
+
+## Pubblicazione GitHub Pages
+1. Scarica e conserva una copia della versione 5.0.
+2. Estrai tutti i file dello ZIP.
+3. Carica i file nella radice del repository GitHub Pages, sostituendo quelli precedenti.
+4. Attendi la pubblicazione.
+5. Su iPhone/iPad chiudi e riapri la PWA. Se resta la vecchia versione, rimuovi la PWA dalla Home e aggiungila nuovamente da Safari dopo aver verificato il sito.
+
+## Collaudo
+Il pacchetto è stato sottoposto a controllo statico e verifica di integrità ZIP. È necessario completare il collaudo funzionale su Safari iOS/iPadOS, in particolare backup, importazione, progressi e Quaderno degli errori.

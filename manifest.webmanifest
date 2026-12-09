@@ -1,12 +1,12 @@
 {
-  "name": "SUPER QUIZ 4.2",
+  "name": "SUPER QUIZ 6.0",
   "short_name": "SUPER QUIZ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f2ff",
   "theme_color": "#6757df",
-  "description": "Quiz educativo per la scuola primaria con cinque materie, cinque classi e percorsi tematici.",
+  "description": "Quiz educativo per la scuola primaria con dodici materie, cinque classi e progressi locali.",
   "icons": [
     {
       "src": "icon-192.png",
