@@ -1,30 +1,31 @@
-# SUPER QUIZ 6.6
+# SUPER QUIZ 6.7
 
 ## Novità
-- Aggiornata l'edizione a SUPER QUIZ 6.6 in schermata, intestazione, titolo pagina e manifest.
-- Aggiunti 60 quesiti editoriali candidati: 5 per ciascuna delle 12 materie, distribuiti uno per ogni classe dalla 1ª alla 5ª primaria. Dopo il filtro dei duplicati, 47 sono nuovi: il totale passa da 1.112 a **1.159 domande**.
-- Migliorato il mescolamento casuale delle domande e delle risposte con algoritmo Fisher–Yates.
-- Aggiornata la cache PWA alla versione `super-quiz-v18-super-quiz-66`.
+- Aggiornata l'edizione a SUPER QUIZ 6.7 nella schermata, nell'intestazione e nel manifest.
+- Inseriti 60 quesiti originali candidati: uno per ciascuna combinazione di 12 materie e 5 classi. Dopo il filtro dei duplicati, 54 sono nuovi.
+- Il database passa da 1.159 a **1.213 domande**.
+- Aggiornata la cache PWA a `super-quiz-v19-super-quiz-67`.
+- Conservate le chiavi LocalStorage esistenti: profilo, monete, statistiche e Quaderno degli errori.
 
 ## Distribuzione finale per materia
 
 | Materia | Domande |
 |---|---:|
-| Matematica | 151 |
-| Scienze | 105 |
-| Italiano | 105 |
-| Geografia | 105 |
-| Geometria | 146 |
-| Inglese | 90 |
-| Musica | 92 |
-| Storia | 74 |
-| Tecnologia e informatica | 73 |
-| Arte e immagine | 72 |
-| Educazione fisica | 71 |
-| Educazione civica | 75 |
+| Matematica | 155 |
+| Scienze | 109 |
+| Italiano | 109 |
+| Geografia | 108 |
+| Geometria | 151 |
+| Inglese | 95 |
+| Musica | 97 |
+| Storia | 79 |
+| Tecnologia e informatica | 78 |
+| Arte e immagine | 77 |
+| Educazione fisica | 76 |
+| Educazione civica | 79 |
 
 ## Conservazione dei progressi
-Non sono state modificate le chiavi LocalStorage dell'app. Profilo, monete, statistiche e Quaderno degli errori restano salvati sul dispositivo. Prima di pubblicare una nuova versione, esporta comunque un backup JSON e conserva una copia dei file attuali.
+Non sono state modificate le chiavi LocalStorage dell'app. Prima di pubblicare, esporta un backup JSON e conserva una copia della versione precedente.
 
 ## Controlli
-Il pacchetto è stato sottoposto a controllo di sintassi JavaScript, controllo del numero e della struttura delle domande, verifica dei duplicati esatti e integrità ZIP. Il collaudo interattivo su iPhone/iPad deve essere eseguito dopo la pubblicazione su GitHub Pages.
+Verificati sintassi JavaScript, 1.213 domande dopo deduplicazione, copertura delle cinque classi, tre distrattori distinti per domanda e assenza della risposta corretta tra i distrattori. Integrità ZIP verificata. Il collaudo interattivo su iPhone/iPad deve essere eseguito dopo la pubblicazione su GitHub Pages.
