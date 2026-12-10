@@ -1,16 +1,15 @@
-# SUPER QUIZ 6.10
+# SUPER QUIZ 6.11
 
-## Novità
-- 60 nuovi quesiti originali: uno per ogni materia in ciascuna delle cinque classi.
-- Domande con tre alternative errate distinte e spiegazione della risposta corretta.
-- Aggiornamento di intestazione, schermata iniziale e manifest alla versione 6.10.
-- Cache PWA aggiornata a `super-quiz-v22-super-quiz-610`, mantenendo il sistema di aggiornamento automatico introdotto nella 6.9.
-- Nessuna modifica alle chiavi LocalStorage del profilo, monete, statistiche e Quaderno degli errori.
+- 60 nuovi quesiti, uno per ciascuna combinazione di 12 materie e 5 classi.
+- Tre alternative errate distinte e spiegazione per ogni quesito.
+- Versione 6.11 in schermata, intestazione e manifest.
+- Cache PWA aggiornata a `super-quiz-v23-super-quiz-611`, mantenendo l'aggiornamento automatico.
+- Chiavi LocalStorage del profilo, monete, statistiche e Quaderno degli errori invariate.
 
 ## Pubblicazione
-1. Esporta un backup JSON dei progressi.
-2. Sostituisci gli 8 file nella cartella principale del repository GitHub.
+1. Esporta un backup JSON.
+2. Decomprimi il pacchetto e sostituisci gli 8 file nella cartella principale del repository.
 3. Attendi GitHub Pages.
 4. Apri SUPER QUIZ dalla Home di Edge e verifica versione, conteggio e monete.
 
-Il collaudo interattivo su Android deve essere confermato dopo la pubblicazione.
+Il collaudo finale su Android va confermato dopo la pubblicazione.
