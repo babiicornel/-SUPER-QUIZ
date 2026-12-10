@@ -1,4 +1,4 @@
-const CACHE='super-quiz-v23-super-quiz-611';
+const CACHE='super-quiz-v24-super-quiz-612';
 const FILES=[
  './',
  './index.html',
