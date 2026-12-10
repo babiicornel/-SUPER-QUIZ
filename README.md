@@ -1,22 +1,16 @@
-# SUPER QUIZ 6.9 — aggiornamento PWA
+# SUPER QUIZ 6.10
 
-## Obiettivo
-Questa versione è un aggiornamento tecnico per risolvere la permanenza della vecchia versione nella PWA installata tramite Microsoft Edge su Android.
-
-## Modifiche
-- Aggiornata l'edizione a 6.9.
-- Cache PWA versionata: `super-quiz-v21-super-quiz-69`.
-- Il Service Worker attende il completamento della precache, poi attiva subito la nuova versione.
-- La nuova versione prende il controllo delle schede aperte e rimuove le vecchie cache `super-quiz-*`.
-- La pagina controlla gli aggiornamenti del Service Worker all'apertura e ricarica una sola volta quando cambia il controller.
-- Non vengono cancellati né rinominati dati o chiavi LocalStorage: profilo, monete, statistiche e Quaderno degli errori restano nello stesso archivio locale.
-- Database invariato: 1.267 domande, 12 materie e 5 classi.
+## Novità
+- 60 nuovi quesiti originali: uno per ogni materia in ciascuna delle cinque classi.
+- Domande con tre alternative errate distinte e spiegazione della risposta corretta.
+- Aggiornamento di intestazione, schermata iniziale e manifest alla versione 6.10.
+- Cache PWA aggiornata a `super-quiz-v22-super-quiz-610`, mantenendo il sistema di aggiornamento automatico introdotto nella 6.9.
+- Nessuna modifica alle chiavi LocalStorage del profilo, monete, statistiche e Quaderno degli errori.
 
 ## Pubblicazione
-1. Esporta un backup JSON prima dell'aggiornamento.
-2. Sostituisci gli 8 file nella cartella principale del repository.
+1. Esporta un backup JSON dei progressi.
+2. Sostituisci gli 8 file nella cartella principale del repository GitHub.
 3. Attendi GitHub Pages.
-4. Apri l'app installata dalla Home e attendi il caricamento della 6.9.
-5. Se Edge non aggiorna al primo avvio, apri il sito in Edge e ricarica una volta; non cancellare i dati del browser e non disinstallare la PWA.
+4. Apri SUPER QUIZ dalla Home di Edge e verifica versione, conteggio e monete.
 
-Il test finale deve essere effettuato sul dispositivo Android dopo la pubblicazione.
+Il collaudo interattivo su Android deve essere confermato dopo la pubblicazione.
