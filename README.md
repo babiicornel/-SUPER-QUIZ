@@ -1,18 +1,18 @@
-# SUPER QUIZ 6.12
+# SUPER QUIZ 6.13
 
 ## Novità
-- 60 nuovi quesiti originali, uno per ciascuna combinazione di 12 materie e 5 classi.
-- Tre alternative errate distinte e spiegazione della risposta corretta per ogni nuovo quesito.
-- Difficoltà calibrata in base alla classe.
-- Aggiornati schermata, intestazione e manifest alla versione 6.12.
-- Cache PWA aggiornata a `super-quiz-v24-super-quiz-612`, mantenendo il sistema di aggiornamento automatico della versione 6.9 e successive.
+- Aggiunti 60 quesiti originali: uno per ciascuna combinazione di 12 materie e 5 classi.
+- Ogni nuovo quesito include una risposta corretta, tre alternative errate distinte e una spiegazione.
+- Livello indicato in base alla classe: facile (1ª–2ª), medio (3ª–4ª), difficile (5ª).
+- Conteggio dinamico delle domande mantenuto nell'interfaccia.
+- Cache PWA aggiornata a `super-quiz-v25-super-quiz-613`.
 - Nessuna modifica alle chiavi LocalStorage del profilo, monete, statistiche e Quaderno degli errori.
 
 ## Pubblicazione
-1. Esporta un backup JSON dei progressi.
-2. Decomprimi il pacchetto.
-3. Sostituisci gli 8 file nella cartella principale del repository GitHub.
-4. Attendi GitHub Pages.
-5. Apri SUPER QUIZ dalla Home di Edge e verifica versione, conteggio e monete.
+1. Prima di sostituire i file, esporta un backup JSON dei progressi dalla versione attualmente in uso.
+2. Decomprimi il pacchetto e sostituisci gli 8 file nella cartella principale del repository GitHub.
+3. Attendi GitHub Pages e apri il sito.
+4. Verifica che compaia SUPER QUIZ 6.13 e il nuovo conteggio.
+5. Controlla i progressi e le monete prima di considerare concluso l'aggiornamento.
 
-Il collaudo finale su Android va confermato dopo la pubblicazione.
+Il pacchetto è stato sottoposto a controlli statici e di integrità; il collaudo finale su iPhone/Android va confermato dopo la pubblicazione.
