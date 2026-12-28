@@ -1,8 +1,6 @@
-# SUPER QUIZ 6.16
+# SUPER QUIZ 6.18
 
-- 1660 domande effettive; 60 nuove, una per materia e classe.
-- Database precedente invariato e chiavi di salvataggio mantenute.
-- Manifest e cache PWA aggiornati.
-- Sintassi JavaScript e unicità esatta dei nuovi quesiti verificate; test su dispositivi non eseguito.
-
-Esportare un backup JSON prima di pubblicare i file nella radice del repository.
+- 1900 domande effettive; 120 nuove, due per materia e classe.
+- Database precedente e chiavi di salvataggio invariati.
+- Cache PWA aggiornata.
+- Esportare un backup JSON prima della pubblicazione. Test su dispositivi non eseguito.
